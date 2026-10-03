@@ -1,27 +1,30 @@
-# Privacy — Game Changelog
-
-Publisher: Mr-Aurevo-X · Product: Game Changelog  
+Privacy Policy / GDPR — PC Command / Mr-Aurevo-X Suite
+Publisher: Mr-Aurevo-X · Product: GameChangelog
 Copyright © 2026 Mr-Aurevo-X. All rights reserved.
 
-## 1. Publisher collection: none
+1. Publisher collection: none
+Mr-Aurevo-X does not collect personal data on its servers. No analytics tracker, no crash-reporting telemetry, no user account, no background data mining.
 
-Mr-Aurevo-X does not collect personal data on its servers. No analytics tracker, no crash telemetry, no user account. The watchlist is not sent to Mr-Aurevo-X.
+Because the publisher does not gather, process, store, or transmit personal data to any Mr-Aurevo-X server, GDPR rights that assume a publisher-side filing do not apply. You may uninstall and delete local settings anytime.
 
-## 2. Local
+2. Local-first architecture
+Local execution (Python + WebView2). Preferences: install folder and/or %LOCALAPPDATA%\Mr-Aurevo-X. Outputs: where you save them.
 
-Watchlist, changelog cache, bugs and app settings: `%LOCALAPPDATA%\ChangeLog-Central\`.
+The Suite is not “100% local” as a whole: some modules use the network when you use them. Showcase apps with no network calls may say so in their README.
 
-Shared preferences (language, accent, update check): `%LOCALAPPDATA%\Mr-Aurevo-X\user-settings.json` — a file shared with other Mr-Aurevo-X apps. Do not delete it if other programs still use it.
+3. Network exceptions (not publisher telemetry)
+- Hub release notice: compare local version to GitHub Latest (no download).
+- Trad-X: Google Translate via deep_translator — text leaves this PC.
+- Traffic reputation (opt-in): URLhaus / AbuseIPDB (+ VirusTotal / Talos links).
+- NetAdmin / NetMap tests: hosts you type.
+- Accueil metrics: 127.0.0.1 only.
+- Discord button: that operator’s site. Crypto tips: local address copy (no navigation).
 
-## 3. Network (usage-initiated)
+WifiKey shows keys already on the PC; they are not sent to Mr-Aurevo-X. Clipboard / cleanup / uninstall: local paths you confirm.
 
-- Steam APIs (search, news, events, status)
-- `api.github.com` (version notice, read-only, if enabled in About)
-- Browser: Steam / SteamDB / releases pages (user click)
-- Discord / PayPal / Revolut buttons: those operators’ sites — a click leaves the app
+4. Support links
+Opening Discord leaves the app (Discord’s privacy policy). Crypto tips stay local (clipboard copy).
 
-No in-app download or install from GitHub.
-
-## 4. Contact
-
-GitHub: https://github.com/Mr-Aurevo-X/GameChangelog
+5. Contact
+GitHub: https://github.com/Mr-Aurevo-X
+Discord (optional): https://discord.com/users/406891052516114442

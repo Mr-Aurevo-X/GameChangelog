@@ -1,16 +1,16 @@
-Licenses / notices — Game Changelog
+Licenses / notices — PC Command / Mr-Aurevo-X Suite (GameChangelog)
 
-Mr-Aurevo-X code: PolyForm Noncommercial License 1.0.0 (`LICENSE`). Trademark: `TRADEMARK.md`.
+Mr-Aurevo-X source: PolyForm Noncommercial License 1.0.0 (`LICENSE`). Marks: `TRADEMARK.md`.
 
-Possible third-party components:
+Possible third-party components (depending on the tool):
 - Python (PSF License)
 - pywebview
 - Microsoft Edge WebView2 Runtime
 - PyInstaller
-- UI fonts (respective font licenses)
+- psutil
+- deep_translator / Google Translate (Trad-X only)
+- Outfit / JetBrains Mono fonts
 
 Upstream licenses apply to those components.
 
-Displayed changelog content comes from Steam (News / Events) and remains owned by its rights holders. GameChangelog is not affiliated with Valve / Steam.
-
-GameChangelog is provided without automatic updates and without a commitment to future versions.
+No automatic updates and no commitment to future versions.
