@@ -13,5 +13,6 @@
   "runAfterInstall": true,
   "prerequisites": {
     "webview2": false
-  }
+  },
+  "customIss": "installer/legacy-cleanup.iss"
 }
