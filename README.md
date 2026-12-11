@@ -1,58 +1,63 @@
-[Français](README.md) · [English](README.en.md)
-
 # GameChangelog
 
-Suis les **patch notes** de tes jeux Steam : fil d’actus, favoris, notes de bugs, statut des serveurs.  
-**Gratuit** · **sans compte** · **tes listes restent sur ton PC**
+[![License: PolyForm Noncommercial 1.0.0](https://img.shields.io/badge/license-PolyForm%20Noncommercial%201.0.0-blue)](LICENSE)
+
+Follow **Steam patch notes** for your games: update feed, favorites, bug notes, server status.  
+**Free** · **no account** · **your lists stay on this PC**
 
 ![GameChangelog](docs/screenshots/accueil-ui.png)
 
-## Ce que ça fait
+## What it does
 
-- Liste tes jeux (bibliothèque Steam locale, ou un jeu que tu ajoutes)
-- Affiche les mises à jour Steam (news + events)
-- Filtre par nom / AppID, favoris, ou jeux **cachés** (plus dans le fil)
-- Notes de bugs locales + lien Discussions Steam
-- Statut Steam / Downdetector si tu penses que c’est down
-- Français | English
+- Lists your games (local Steam library, or any game you add)
+- Shows Steam updates (news + events)
+- Filter by name / AppID, favorites, or **hidden** games (kept out of the feed)
+- Local bug notes + Steam Discussions link
+- Steam / Downdetector status if you think servers are down
+- French | English
 
-## Sur ton PC
+## On your PC
 
-Télécharge `GameChangelog-Setup-1.0.6.exe` et lance-le : installation **sans droits admin** dans `%LOCALAPPDATA%\Programs\GameChangelog\`, raccourci menu Démarrer, désinstallation via Paramètres → Applications.
+Download `GameChangelog-Setup-1.0.6.exe` and run it: installs **without admin rights** to `%LOCALAPPDATA%\Programs\GameChangelog\`, Start menu shortcut, uninstall from Settings → Apps.
 
-| Quoi | Où |
-|------|-----|
-| L’app | `%LOCALAPPDATA%\Programs\GameChangelog\` |
-| Tes jeux, cache, bugs | `%LOCALAPPDATA%\ChangeLog-Central\` |
-| Langue et vérif. de version | `%LOCALAPPDATA%\Mr-Aurevo-X\user-settings.json` *(partagé avec d’autres apps Mr-Aurevo-X — ne l’efface pas si tu les utilises encore)* |
+| What | Where |
+|------|-------|
+| The app | `%LOCALAPPDATA%\Programs\GameChangelog\` |
+| Games, cache, bugs | `%LOCALAPPDATA%\ChangeLog-Central\` |
+| Language and update check | `%LOCALAPPDATA%\Mr-Aurevo-X\user-settings.json` *(shared with other Mr-Aurevo-X apps — don’t delete it if you still use them)* |
 
-[Télécharger](https://github.com/Mr-Aurevo-X/GameChangelog/releases) · **v1.0.6**
+[Download](https://github.com/Mr-Aurevo-X/GameChangelog/releases) · **v1.0.6**
 
-## Premier lancement
+## First launch
 
-1. Lance `GameChangelog-Setup-1.0.6.exe`, puis GameChangelog depuis le menu Démarrer
-2. Si Steam est installé et déjà ouvert une fois : tes jeux se remplissent tout seuls, puis les noms et les patch notes
-3. Sinon : **Sync Steam**, ou cherche un jeu en haut, ou entre un AppID (ex. `570`) — pas besoin que le jeu soit installé
+1. Run `GameChangelog-Setup-1.0.6.exe`, then GameChangelog from the Start menu
+2. If Steam is installed and you’ve signed in once: your games fill in, then names and patch notes
+3. Otherwise: **Sync Steam**, or search a game at the top, or enter an AppID (e.g. `570`) — the game doesn’t need to be installed
 
-Windows peut afficher un avertissement : le fichier n’est **pas signé**. C’est SmartScreen, pas un verdict « virus ».
+Windows may show a warning: the binary is **not signed**. That is SmartScreen, not a “virus” verdict.
 
-## Mises à jour de l’app
+## App updates
 
-Dans **À propos**, tu peux activer une vérif. de nouvelle version sur GitHub (lecture seule). **Rien ne se télécharge tout seul.** Pour mettre à jour, lance le nouveau setup depuis la page Releases : il remplace l’ancienne version, tes données restent.
+In **About**, you can enable a GitHub version check (read-only). **Nothing downloads by itself.** To update, run the newer setup from Releases: it replaces the old version, your data stays.
 
-## Seule version que je cautionne
+## Official build only
 
 **https://github.com/Mr-Aurevo-X/GameChangelog**
 
-Un fork ou une copie ailleurs n’est pas ma version. Logiciel tel quel, sans garantie — voir `LICENSE`, `PRIVACY.md` et `SECURITY.md`.
+A fork or copy elsewhere is not my version. Software as-is, no warranty — see `LICENSE`, `PRIVACY.md` and `SECURITY.md`.
 
-## Soutien (optionnel)
+## Support (optional)
 
-Si le boulot te plaît, un café — sinon profite.
+If you like the work, a coffee — otherwise just enjoy.
 
 [![Discord](https://img.shields.io/badge/Discord-Mr--Aurevo--X-5865F2?style=for-the-badge&logo=discord&logoColor=white&labelColor=050807)](https://discord.com/users/406891052516114442)
 [![Crypto](https://img.shields.io/badge/Crypto-dons_·_tips-f7931a?style=for-the-badge&logo=bitcoin&logoColor=050807&labelColor=050807)](https://github.com/Mr-Aurevo-X#user-content-support)
 
+## License
+
+Licensed under the [PolyForm Noncommercial License 1.0.0](LICENSE) — free for noncommercial use.
+See [LICENSE](LICENSE), [NOTICE](NOTICE) and [TRADEMARK.md](TRADEMARK.md) (no trademark rights are granted).
+
 ---
 
-Rêvée par **Mr-Aurevo-X**. Cursor a réalisé le rêve.
+Dreamed by **Mr-Aurevo-X**. Cursor made the dream real.
