@@ -195,7 +195,7 @@ class Api(WindowChromeMixin):
         return check_latest(
             app_dir(),
             source_repo="Mr-Aurevo-X/GameChangelog",
-            zip_name="GameChangelog.zip",
+            zip_name=None,  # releases ship GameChangelog-Setup-<version>.exe; the check only compares tags
         )
 
     def open_release_page(self, url: str = "") -> dict[str, Any]:

@@ -18,7 +18,7 @@ Follow **Steam patch notes** for your games: update feed, favorites, bug notes, 
 
 ## On your PC
 
-Download `GameChangelog-Setup-1.0.7.exe` and run it: installs **without admin rights** to `%LOCALAPPDATA%\Programs\GameChangelog\`, Start menu shortcut, uninstall from Settings → Apps.
+Download `GameChangelog-Setup-1.0.8.exe` and run it: installs **without admin rights** to `%LOCALAPPDATA%\Programs\GameChangelog\`, Start menu shortcut, uninstall from Settings → Apps.
 
 | What | Where |
 |------|-------|
@@ -26,11 +26,11 @@ Download `GameChangelog-Setup-1.0.7.exe` and run it: installs **without admin ri
 | Games, cache, bugs | `%LOCALAPPDATA%\ChangeLog-Central\` |
 | Language and update check | `%LOCALAPPDATA%\Mr-Aurevo-X\user-settings.json` *(shared with other Mr-Aurevo-X apps — don’t delete it if you still use them)* |
 
-[Download](https://github.com/Mr-Aurevo-X/GameChangelog/releases) · **v1.0.7**
+[Download](https://github.com/Mr-Aurevo-X/GameChangelog/releases) · **v1.0.8**
 
 ## First launch
 
-1. Run `GameChangelog-Setup-1.0.7.exe`, then GameChangelog from the Start menu
+1. Run `GameChangelog-Setup-1.0.8.exe`, then GameChangelog from the Start menu
 2. If Steam is installed and you’ve signed in once: your games fill in, then names and patch notes
 3. Otherwise: **Sync Steam**, or search a game at the top, or enter an AppID (e.g. `570`) — the game doesn’t need to be installed
 
