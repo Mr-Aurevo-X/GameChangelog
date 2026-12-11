@@ -1,15 +1,20 @@
 # Release channels
 
-Official hub / suite binaries ship through GitHub Releases:
+GameChangelog ships through the GitHub Releases of this repository:
 
-**https://github.com/Mr-Aurevo-X/MrAurevoX-Launcher**  
-(also `Mr-Aurevo-X/PCCommand-Releases` — same channel)
+**https://github.com/Mr-Aurevo-X/GameChangelog/releases**
 
-Packs are **`Launch-Hub-*.zip` per hub**. There is no monolithic `Hubs.zip`.
+Each release carries:
+
+| Asset | What it is |
+|:--|:--|
+| `GameChangelog-Setup-<version>.exe` | **Recommended.** Inno Setup installer: Start-menu shortcut, uninstaller. The app is a self-contained build (PyInstaller): no Python install needed. |
+
+Updates are never installed silently: when the optional version check finds a newer release, the app tells you and you choose what to do. Each release note lists the SHA-256 of every asset.
 
 ## Stable
 
-Production tags on the default branch. GitHub “Latest” non-prerelease. Use this unless you are testing.
+Production tags (`vX.Y.Z`) on the default branch. GitHub "Latest" non-prerelease. Use this unless you are testing.
 
 ## Beta
 
@@ -21,4 +26,4 @@ Convention only: `nightly-YYYYMMDD`. No public automated nightly pipeline in thi
 
 ## Isolation
 
-Pin Python dependencies (`requirements.txt` with `==`) and run under Windows Sandbox when you want the build to outlive host OS churn. See `ISOLATION.md`.
+Keep the installer of a known-good version and use Windows Sandbox when you want the app to outlive host OS churn. See `ISOLATION.md`.

@@ -1,9 +1,9 @@
-Mentions légales — PC Command / Suite Mr-Aurevo-X
+Mentions légales — GameChangelog
 Produit : GameChangelog
 Éditeur : Mr-Aurevo-X
 Copyright © 2026 Mr-Aurevo-X. Tous droits réservés.
 
-« PC Command » désigne le lanceur et les hubs. « Suite Mr-Aurevo-X » désigne l’ensemble des outils. « Mr-Aurevo-X » désigne l’éditeur.
+« GameChangelog » désigne la présente application. « Suite Mr-Aurevo-X » désigne l’ensemble des apps du même éditeur. « Mr-Aurevo-X » désigne l’éditeur.
 
 Chaque outil peut afficher : « © 2026 Mr-Aurevo-X ». Le détail (CGU, confidentialité, licences) est dans À propos.
 
