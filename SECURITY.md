@@ -14,7 +14,7 @@ Outbound network (when it happens):
 - Browser opens you start: Steam / SteamDB / Downdetector / Releases
 - Support links (Discord / dons crypto) only when you click
 
-Official builds: only Releases on **https://github.com/Mr-Aurevo-X/GameChangelog** (`GameChangelog.zip`).  
+Official builds: only Releases on **https://github.com/Mr-Aurevo-X/GameChangelog** (`GameChangelog-Setup-<version>.exe`).  
 Forks / modified copies are **not** covered by this policy.
 
 ## Périmètre (FR)
