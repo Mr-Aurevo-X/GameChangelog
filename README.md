@@ -18,19 +18,19 @@ Suis les **patch notes** de tes jeux Steam : fil d’actus, favoris, notes de bu
 
 ## Sur ton PC
 
-Extrais `GameChangelog.zip`, lance `GameChangelog.exe` (garde tout le dossier ensemble).
+Télécharge `GameChangelog-Setup-1.0.6.exe` et lance-le : installation **sans droits admin** dans `%LOCALAPPDATA%\Programs\GameChangelog\`, raccourci menu Démarrer, désinstallation via Paramètres → Applications.
 
 | Quoi | Où |
 |------|-----|
-| L’app | Le dossier où tu as extrait le zip |
+| L’app | `%LOCALAPPDATA%\Programs\GameChangelog\` |
 | Tes jeux, cache, bugs | `%LOCALAPPDATA%\ChangeLog-Central\` |
 | Langue et vérif. de version | `%LOCALAPPDATA%\Mr-Aurevo-X\user-settings.json` *(partagé avec d’autres apps Mr-Aurevo-X — ne l’efface pas si tu les utilises encore)* |
 
-[Télécharger](https://github.com/Mr-Aurevo-X/GameChangelog/releases) · **v1.0.5**
+[Télécharger](https://github.com/Mr-Aurevo-X/GameChangelog/releases) · **v1.0.6**
 
 ## Premier lancement
 
-1. Télécharge le zip, extrais, lance `GameChangelog.exe`
+1. Lance `GameChangelog-Setup-1.0.6.exe`, puis GameChangelog depuis le menu Démarrer
 2. Si Steam est installé et déjà ouvert une fois : tes jeux se remplissent tout seuls, puis les noms et les patch notes
 3. Sinon : **Sync Steam**, ou cherche un jeu en haut, ou entre un AppID (ex. `570`) — pas besoin que le jeu soit installé
 
@@ -38,7 +38,7 @@ Windows peut afficher un avertissement : le fichier n’est **pas signé**. C’
 
 ## Mises à jour de l’app
 
-Dans **À propos**, tu peux activer une vérif. de nouvelle version sur GitHub (lecture seule). **Rien ne se télécharge tout seul.** Tu prends le zip sur la page Releases si tu veux.
+Dans **À propos**, tu peux activer une vérif. de nouvelle version sur GitHub (lecture seule). **Rien ne se télécharge tout seul.** Pour mettre à jour, lance le nouveau setup depuis la page Releases : il remplace l’ancienne version, tes données restent.
 
 ## Seule version que je cautionne
 

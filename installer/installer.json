@@ -1,0 +1,17 @@
+{
+  "_comment": "App-local Inno Setup settings (DevTreeTemplates/installer). appId is permanent: never change it.",
+  "appName": "GameChangelog",
+  "appId": "C6F50BF9-2904-4F38-88A4-611B32427AFE",
+  "exeName": "GameChangelog.exe",
+  "layout": "onefile",
+  "source": "dist/GameChangelog.exe",
+  "icon": "ui/brand-icon.ico",
+  "privileges": "lowest",
+  "url": "https://github.com/Mr-Aurevo-X/GameChangelog",
+  "extraFiles": ["LICENSE", "NOTICE"],
+  "desktopIconChecked": false,
+  "runAfterInstall": true,
+  "prerequisites": {
+    "webview2": false
+  }
+}

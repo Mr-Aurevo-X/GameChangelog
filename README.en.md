@@ -18,19 +18,19 @@ Follow **Steam patch notes** for your games: update feed, favorites, bug notes, 
 
 ## On your PC
 
-Extract `GameChangelog.zip`, run `GameChangelog.exe` (keep the folder together).
+Download `GameChangelog-Setup-1.0.6.exe` and run it: installs **without admin rights** to `%LOCALAPPDATA%\Programs\GameChangelog\`, Start menu shortcut, uninstall from Settings → Apps.
 
 | What | Where |
 |------|-------|
-| The app | The folder you extracted the zip into |
+| The app | `%LOCALAPPDATA%\Programs\GameChangelog\` |
 | Games, cache, bugs | `%LOCALAPPDATA%\ChangeLog-Central\` |
 | Language and update check | `%LOCALAPPDATA%\Mr-Aurevo-X\user-settings.json` *(shared with other Mr-Aurevo-X apps — don’t delete it if you still use them)* |
 
-[Download](https://github.com/Mr-Aurevo-X/GameChangelog/releases) · **v1.0.5**
+[Download](https://github.com/Mr-Aurevo-X/GameChangelog/releases) · **v1.0.6**
 
 ## First launch
 
-1. Download the zip, extract, run `GameChangelog.exe`
+1. Run `GameChangelog-Setup-1.0.6.exe`, then GameChangelog from the Start menu
 2. If Steam is installed and you’ve signed in once: your games fill in, then names and patch notes
 3. Otherwise: **Sync Steam**, or search a game at the top, or enter an AppID (e.g. `570`) — the game doesn’t need to be installed
 
@@ -38,7 +38,7 @@ Windows may show a warning: the binary is **not signed**. That is SmartScreen, n
 
 ## App updates
 
-In **About**, you can enable a GitHub version check (read-only). **Nothing downloads by itself.** You grab the zip from Releases if you want it.
+In **About**, you can enable a GitHub version check (read-only). **Nothing downloads by itself.** To update, run the newer setup from Releases: it replaces the old version, your data stays.
 
 ## Official build only
 
