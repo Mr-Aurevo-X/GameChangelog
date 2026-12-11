@@ -1,2 +1,4 @@
-pywebview>=5.0
-pyinstaller>=6.0
+# Runtime dependencies of GameChangelog (bundled into the exe) + the build tool.
+# Build.cmd installs exactly this into .venv; keep it minimal.
+pywebview==5.4
+pyinstaller==6.22.3

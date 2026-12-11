@@ -12,16 +12,15 @@ components, each under its own upstream license:
 
 - Python 3.13 runtime - Python Software Foundation License
 - PyInstaller bootloader - GPL-2.0 with the PyInstaller bootloader exception
-- pywebview, bottle, proxy_tools - BSD-3-Clause / MIT / MIT
-- pythonnet, clr_loader - MIT; .NET runtime assemblies - MIT (.NET Foundation)
-- Microsoft Edge WebView2 loader (WebView2Loader.dll) - Microsoft WebView2 SDK license (BSD-3-Clause)
-- pywin32 - Python Software Foundation License
-- cryptography - Apache-2.0 or BSD-3-Clause
-- Other Python packages present in the build environment (CherryPy, cheroot,
-  numpy, Pillow, psutil, tornado, Jinja2, MarkupSafe, Mako, PyYAML, Pygments,
-  python-dateutil, charset-normalizer, and their dependencies) - each under
-  its own license (BSD, MIT, Apache-2.0, PSF or HPND)
+- pywebview - BSD-3-Clause
+- bottle - MIT; proxy_tools - MIT; typing_extensions - PSF-2.0
+- pythonnet, clr_loader - MIT; cffi - MIT; pycparser - BSD-3-Clause
+- Microsoft Edge WebView2 SDK (Microsoft.Web.WebView2.Core.dll,
+  Microsoft.Web.WebView2.WinForms.dll, WebView2Loader.dll) - BSD-3-Clause
+- setuptools (pkg_resources) - MIT; packaging - Apache-2.0 or BSD-2-Clause
 - Fonts Outfit and JetBrains Mono - SIL Open Font License 1.1
+
+The Microsoft Edge WebView2 Runtime itself is not bundled: Windows provides it.
 
 The app shows data from Steam (Valve Corporation), SteamDB, steamstat.us and
 Downdetector, and links to them. These names are trademarks of their owners.
