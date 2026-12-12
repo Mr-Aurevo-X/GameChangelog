@@ -1,6 +1,5 @@
-:: Copyright (c) 2026 Mr-Aurevo-X. All rights reserved.
-:: SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
-:: Author: Mr-Aurevo-X
+:: Copyright (C) 2026 Mr-Aurevo-X
+:: SPDX-License-Identifier: GPL-3.0-or-later
 
 @echo off
 REM Thin wrapper: sync all suite UI kits then strip Atelier subtitle for GameChangelog

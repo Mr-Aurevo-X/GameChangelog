@@ -1,9 +1,6 @@
-"""Copyright (c) 2026 Mr-Aurevo-X. All rights reserved.
-
-SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
-Author: Mr-Aurevo-X | https://github.com/Mr-Aurevo-X
-
-Read-only GitHub Latest check on this product's own repo. Opens a browser link. Never downloads a zip.
+# Copyright (C) 2026 Mr-Aurevo-X
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""Read-only GitHub Latest check on this product's own repo. Opens a browser link. Never downloads a zip.
 """
 from __future__ import annotations
 

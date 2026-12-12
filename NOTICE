@@ -1,27 +1,26 @@
-Required Notice: Copyright (c) 2026 Mr-Aurevo-X. https://github.com/Mr-Aurevo-X
+GameChangelog
+Copyright (C) 2026 Mr-Aurevo-X
+https://github.com/Mr-Aurevo-X/GameChangelog
 
-Copyright (c) 2026 Mr-Aurevo-X. All rights reserved.
+This program is free software: you can redistribute it and/or modify it
+under the terms of the GNU General Public License as published by the Free
+Software Foundation, either version 3 of the License, or (at your option)
+any later version.
 
-This software is licensed under the PolyForm Noncommercial License 1.0.0.
-See the LICENSE file for the full terms.
+This program is distributed in the hope that it will be useful, but WITHOUT
+ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
+FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details.
 
-Third-party components
-----------------------
-GameChangelog.exe is a PyInstaller build. It bundles the following
-components, each under its own upstream license:
+You should have received a copy of the GNU General Public License along with
+this program (file LICENSE). If not, see <https://www.gnu.org/licenses/>.
 
-- Python 3.13 runtime - Python Software Foundation License
-- PyInstaller bootloader - GPL-2.0 with the PyInstaller bootloader exception
-- pywebview - BSD-3-Clause
-- bottle - MIT; proxy_tools - MIT; typing_extensions - PSF-2.0
-- pythonnet, clr_loader - MIT; cffi - MIT; pycparser - BSD-3-Clause
-- Microsoft Edge WebView2 SDK (Microsoft.Web.WebView2.Core.dll,
-  Microsoft.Web.WebView2.WinForms.dll, WebView2Loader.dll) - BSD-3-Clause
-- setuptools (pkg_resources) - MIT; packaging - Apache-2.0 or BSD-2-Clause
-- Fonts Outfit and JetBrains Mono - SIL Open Font License 1.1
+Releases published before version 1.1.0 remain under their original license
+(PolyForm Noncommercial 1.0.0).
 
-The Microsoft Edge WebView2 Runtime itself is not bundled: Windows provides it.
+Third-party components keep their own licenses: see THIRD_PARTY_NOTICES.md.
+The names "Mr-Aurevo-X" and "GameChangelog" and the app icons: see
+TRADEMARK.md.
 
-The app shows data from Steam (Valve Corporation), SteamDB, steamstat.us and
-Downdetector, and links to them. These names are trademarks of their owners.
-GameChangelog is not affiliated with or endorsed by them.
+Steam and the Steam logo are trademarks of Valve Corporation. SteamDB,
+steamstat.us and Downdetector are the names of their owners' services.
+GameChangelog is not affiliated with, endorsed or sponsored by any of them.

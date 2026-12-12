@@ -1,6 +1,6 @@
 [InstallDelete]
-; Copyright (c) 2026 Mr-Aurevo-X. All rights reserved.
-; SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+; Copyright (C) 2026 Mr-Aurevo-X
+; SPDX-License-Identifier: GPL-3.0-or-later
 ; App-specific (installer.json "customIss"), not part of the shared kit.
 ; Before the Inno installer, GameChangelog was copied by hand into the same
 ; folder with external host\ and ui\ sources and a version.json. The frozen
