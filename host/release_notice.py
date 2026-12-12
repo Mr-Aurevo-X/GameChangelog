@@ -13,6 +13,8 @@ import urllib.request
 from pathlib import Path
 from typing import Any
 
+from origin import USER_AGENT
+
 _ALLOWED_API_HOSTS = frozenset({"api.github.com"})
 _ALLOWED_RELEASE_HOSTS = frozenset({"github.com", "www.github.com"})
 _ALLOWED_RELEASE_ORGS = frozenset({"mr-aurevo-x"})
@@ -94,7 +96,7 @@ def _api_latest_release(repo: str) -> dict[str, Any]:
         url,
         headers={
             "Accept": "application/vnd.github+json",
-            "User-Agent": "MrAurevoX-ReleaseNotice",
+            "User-Agent": USER_AGENT,
             "X-GitHub-Api-Version": "2022-11-28",
         },
     )

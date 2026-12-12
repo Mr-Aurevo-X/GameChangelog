@@ -16,6 +16,7 @@ from typing import Any
 import webview
 
 from dedup import merge_entries
+from origin import BUILD_ORIGIN
 from steam import (
     fetch_game_changelogs,
     lookup_steam_app,
@@ -154,6 +155,7 @@ class Api(WindowChromeMixin):
             "app_title": APP_TITLE,
             "version": read_local_version(app_dir()) or "",
             "checkGithubUpdates": is_github_update_check_enabled(),
+            "origin": BUILD_ORIGIN,
         }
 
     def set_suite_language(self, language: str = "fr") -> dict[str, Any]:

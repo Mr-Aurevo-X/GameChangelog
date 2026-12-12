@@ -16,6 +16,8 @@ from typing import Any
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
+from origin import USER_AGENT
+
 _ROOT_TIMEOUT = 1.5
 _DETECT_TIMEOUT = float(os.environ.get("GC_STEAM_DETECT_TIMEOUT", "12"))
 _NAME_TIMEOUT = 8.0
@@ -47,10 +49,6 @@ _SKIP_NAME_PARTS = (
     "redistributable",
 )
 
-USER_AGENT = (
-    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
-    "(KHTML, like Gecko) Chrome/127.0.0.0 Safari/537.36 GameChangelog/1.0"
-)
 
 
 def _run_with_timeout(fn, timeout: float, default):

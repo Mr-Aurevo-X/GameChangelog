@@ -12,13 +12,14 @@ from pathlib import Path
 from typing import Any
 
 import donations
+from origin import SOURCE_URL
 
 SUPPORT_URLS: dict[str, str] = {
     "discord": "https://discord.com/users/406891052516114442",
 }
 _ALLOWED_SUPPORT_HOSTS = frozenset({"discord.com"})
 
-GAMECHANGELOG_REPO = "https://github.com/Mr-Aurevo-X/GameChangelog"
+GAMECHANGELOG_REPO = SOURCE_URL
 DATA_DIR_NAME = "ChangeLog-Central"
 SETTINGS_DIR_NAME = "Mr-Aurevo-X"
 # A folder that holds these (or sits below one that does) is a source checkout.
