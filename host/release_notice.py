@@ -157,7 +157,7 @@ def check_latest(
         "hasZip": chosen.get("hasZip"),
         "releaseUrl": chosen.get("releaseUrl"),
         "message": (
-            f"Nouvelle version {remote} (installée : {local or '?'})"
+            f"New version {remote} (installed: {local or '?'})"
             if available
             else None
         ),

@@ -2,7 +2,7 @@
  * Copyright (C) 2026 Mr-Aurevo-X
  * SPDX-License-Identifier: GPL-3.0-or-later
  *
- * Crypto tips modal: list allowlisted addresses + copy via bridge (or clipboard fallback).
+ * Donations dialog: lists the bundled addresses and copies one through the host (clipboard fallback).
  */
 (function (global) {
   "use strict";
@@ -22,7 +22,9 @@
     fr: {
       title: "Dons crypto",
       blurb:
-        "Tips facultatifs pour l’atelier. Copie l’adresse depuis ce tableau — jamais depuis une capture d’écran.",
+        "Dons facultatifs pour soutenir le projet. Copiez l’adresse depuis ce tableau, jamais depuis une capture d’écran.",
+      terms:
+        "Un don est volontaire : ce n’est pas un prix de licence et il n’achète ni support, ni mise à jour, ni aucun droit. Les transactions crypto sont irréversibles et ne peuvent pas être remboursées : vérifiez l’adresse et le réseau avant d’envoyer.",
       asset: "Actif",
       network: "Réseau",
       address: "Adresse",
@@ -34,9 +36,11 @@
       btn: "Dons crypto",
     },
     en: {
-      title: "Crypto tips",
+      title: "Crypto donations",
       blurb:
-        "Optional tips for the workshop. Copy the address from this table — never from a screenshot.",
+        "Optional donations to support the project. Copy the address from this table, never from a screenshot.",
+      terms:
+        "A donation is voluntary: it is not a license fee and buys no support, update or right. Crypto transactions are irreversible and cannot be refunded: check the address and the network before sending.",
       asset: "Asset",
       network: "Network",
       address: "Address",
@@ -45,7 +49,7 @@
       copied: "Address copied.",
       fail: "Could not copy.",
       empty: "No addresses available.",
-      btn: "Crypto tips",
+      btn: "Crypto donations",
     },
   };
 
@@ -136,6 +140,7 @@
       '<div class="crypto-card">' +
       '<h3 id="cryptoTitle"></h3>' +
       '<p class="crypto-note" id="cryptoBlurb"></p>' +
+      '<p class="crypto-note" id="cryptoTerms"></p>' +
       '<div class="crypto-table-wrap"><table class="crypto-table">' +
       "<thead><tr>" +
       '<th id="cryptoThAsset"></th><th id="cryptoThNet"></th>' +
@@ -162,6 +167,7 @@
     };
     set("cryptoTitle", t("title"));
     set("cryptoBlurb", t("blurb"));
+    set("cryptoTerms", t("terms"));
     set("cryptoThAsset", t("asset"));
     set("cryptoThNet", t("network"));
     set("cryptoThAddr", t("address"));

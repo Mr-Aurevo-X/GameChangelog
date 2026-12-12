@@ -1123,3 +1123,7 @@ body.frameless:not(.pcd-embed) .tab-panel {
   cursor: pointer;
 }
 
+.detail-attribution {
+  margin: 0.9rem 0 0;
+  font-size: 0.78rem;
+}

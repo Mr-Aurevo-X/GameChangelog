@@ -339,6 +339,8 @@ def fetch_news_entries(appid: int, *, count: int = 50, patch_only: bool = False)
         )
         raw = str(item.get("contents") or "")
         gid = str(item.get("gid") or "")
+        # Name the feed the post comes from (the game's announcements or a press site).
+        feedlabel = " ".join(str(item.get("feedlabel") or "").split())[:60]
         entries.append(
             {
                 "entry_id": f"news:{appid}:{gid}",
@@ -347,7 +349,7 @@ def fetch_news_entries(appid: int, *, count: int = 50, patch_only: bool = False)
                 "published_at": int(item.get("date") or 0),
                 "url": safe_http_url(str(item.get("url") or "")) or _steam_store_url(appid),
                 "source": "steam_news_patch" if is_patch else "steam_news",
-                "source_label": "Steam News",
+                "source_label": f"Steam News · {feedlabel}" if feedlabel else "Steam News",
                 "is_patch": bool(is_patch),
                 "content_raw": raw,
                 "content_html": clean_steam_markup(raw),

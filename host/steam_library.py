@@ -299,7 +299,7 @@ def _owned_appids_from_librarycache(steam_path: Path) -> tuple[list[int], dict[s
         "hint": None,
     }
     if not users:
-        meta["hint"] = "Aucun compte Steam local — connectez-vous dans Steam une fois."
+        meta["hint"] = "no_steam_account"
         return [], meta
 
     merged: set[int] = set()
@@ -311,10 +311,7 @@ def _owned_appids_from_librarycache(steam_path: Path) -> tuple[list[int], dict[s
     if merged:
         meta["librarycache_empty"] = False
     else:
-        meta["hint"] = (
-            "Cache bibliothèque Steam vide — ouvrez Steam une fois, "
-            "puis « Sync bibliothèque »."
-        )
+        meta["hint"] = "library_cache_empty"
     return sorted(merged), meta
 
 
@@ -459,7 +456,7 @@ def _detect_owned_games_inner(
 ) -> dict[str, Any]:
     steam_path = _find_steam_path()
     if steam_path is None:
-        return {"ok": False, "error": "Installation Steam introuvable", "games": [], "steam_path": None}
+        return {"ok": False, "error": "steam_not_found", "games": [], "steam_path": None}
 
     games_by_id: dict[int, dict[str, Any]] = {}
     skipped_roots: list[str] = []
@@ -549,7 +546,7 @@ def detect_owned_games(
     if result is None:
         return {
             "ok": False,
-            "error": "Détection Steam trop lente. Réessayez via Sync bibliothèque.",
+            "error": "steam_detect_timeout",
             "games": [],
             "steam_path": None,
         }

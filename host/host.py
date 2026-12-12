@@ -219,7 +219,7 @@ class Api(WindowChromeMixin):
             meta = lookup_steam_app_or_placeholder(int(appid), language=lang)
             app_id = int(meta.get("appid") or 0)
             if app_id <= 0:
-                return {"ok": False, "error": "AppID invalide"}
+                return {"ok": False, "error": "invalid_appid"}
             self._store.add_game(
                 app_id,
                 str(meta.get("name") or f"Jeu {app_id}"),
@@ -350,7 +350,7 @@ class Api(WindowChromeMixin):
         try:
             entry = self._store.get_changelog(str(entry_id))
             if not entry:
-                return {"ok": False, "error": "Entrée introuvable"}
+                return {"ok": False, "error": "entry_not_found"}
             entry = dict(entry)
             # Rows cached by versions older than the sanitizer are cleaned again here.
             entry["content_html"] = sanitize_html_fragment(str(entry.get("content_html") or ""))
@@ -453,7 +453,7 @@ class Api(WindowChromeMixin):
             locale = resolve_suite_language()
             detected = detect_owned_games(name_cache_path=name_cache, locale=locale)
             if not detected.get("ok"):
-                err = str(detected.get("error") or "Steam introuvable")
+                err = str(detected.get("error") or "steam_not_found")
                 self._set_import_state(
                     running=False,
                     done=True,
@@ -558,11 +558,11 @@ class Api(WindowChromeMixin):
                     error=None,
                     finished_at="now",
                 )
-                return {"ok": True, "started": False, "message": "Aucun jeu suivi"}
+                return {"ok": True, "started": False, "message": "no_games"}
 
             with self._refresh_lock:
                 if self._refresh_thread and self._refresh_thread.is_alive():
-                    return {"ok": True, "started": False, "message": "Actualisation déjà en cours"}
+                    return {"ok": True, "started": False, "message": "refresh_running"}
 
             game_names = {int(g["appid"]): str(g["name"]) for g in games}
             self._refresh_thread = threading.Thread(
@@ -619,7 +619,7 @@ class Api(WindowChromeMixin):
             force = bool(force)
             with self._import_lock:
                 if self._import_thread and self._import_thread.is_alive():
-                    return {"ok": True, "started": False, "message": "Import déjà en cours"}
+                    return {"ok": True, "started": False, "message": "import_running"}
                 # Mark running BEFORE starting the thread to avoid a UI race.
                 self._import_state.update(
                     {
@@ -662,7 +662,7 @@ class Api(WindowChromeMixin):
 def main() -> None:
     index = ui_dir() / "index.html"
     if not index.is_file():
-        raise SystemExit(f"UI introuvable: {index}")
+        raise SystemExit(f"UI not found: {index}")
 
     api = Api()
     create_tool_window(

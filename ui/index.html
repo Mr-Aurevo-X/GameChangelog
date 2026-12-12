@@ -68,7 +68,7 @@
             data-i18n-aria="supportAria"
             data-i18n-title="supportNote"
             aria-label="Soutien optionnel"
-            title="Si le boulot te plaît, un café — sinon profite."
+            title="Soutien facultatif. Un don n’est pas un prix de licence."
           >
             <div class="hub-support-links">
               <button type="button" class="hub-support-btn" data-support="discord" title="Discord">Discord</button>
@@ -156,6 +156,7 @@
                   </div>
                 </div>
                 <div id="detailContent" class="detail-content"></div>
+                <p id="detailAttribution" class="muted detail-attribution"></p>
               </article>
             </div>
           </div>
@@ -228,18 +229,19 @@
     <form method="dialog" class="about-card">
       <h3 data-i18n="aboutTitle">À propos — GameChangelog</h3>
       <p data-i18n="aboutIntro">Patch notes Steam, watchlist locale, bugs et statut. Gratuit, sans compte. Les jeux suivis restent sur cette machine.</p>
+      <p class="about-note" data-i18n="aboutLicense">Logiciel libre sous licence GPL-3.0-or-later. Fourni en l’état, sans aucune garantie.</p>
       <ul class="legal-strip" id="aboutLegalList">
-        <li data-i18n="aboutLocalFirst">100 % local-first — pas de télémétrie</li>
-        <li data-i18n="aboutOnlyGh">Seule connexion hors machine (hors Steam) : vérif. version GitHub (option ci-dessous)</li>
-        <li data-i18n="aboutNoNet">Si vérif. désactivée : zéro réseau hors actions utilisateur (recherche, sync, liens)</li>
+        <li data-i18n="aboutLocalFirst">Pas de compte, pas de télémétrie : vos données restent sur ce PC</li>
+        <li data-i18n="aboutOnlyGh">Réseau : Steam (noms, images et annonces de vos jeux, actualisées au démarrage) et, si l’option est activée, GitHub (vérification de version)</li>
+        <li data-i18n="aboutNoNet">Détail complet : Confidentialité, ci-dessous</li>
       </ul>
       <label class="about-toggle">
         <input type="checkbox" id="chkGithubUpdates" checked />
         <span data-i18n="aboutChkUpdates">Vérifier les nouvelles versions sur GitHub</span>
       </label>
       <p class="about-note" id="aboutUpdateHint" data-i18n="aboutUpdateHintOn">Quand activé : un appel API GitHub au démarrage (lecture seule, pas de téléchargement).</p>
-      <div class="about-repo" data-i18n-aria="aboutRepoAria" aria-label="Dépôt GitHub">
-        <label class="about-repo-label" for="aboutRepoUrl" data-i18n="aboutRepoLabel">Repo GitHub (releases)</label>
+      <div class="about-repo" data-i18n-aria="aboutRepoAria" aria-label="Code source sur GitHub">
+        <label class="about-repo-label" for="aboutRepoUrl" data-i18n="aboutRepoLabel">Code source et versions (GitHub)</label>
         <div class="about-repo-row">
           <input type="text" id="aboutRepoUrl" class="about-repo-input" readonly
             value="https://github.com/Mr-Aurevo-X/GameChangelog" spellcheck="false" />
@@ -253,6 +255,7 @@
         <div class="about-paths-list" id="aboutPathsList"></div>
         <p class="about-note" id="aboutPathCopyHint" hidden>Chemin copié.</p>
       </div>
+      <p class="about-note" data-i18n="aboutSteam">Les contenus Steam (noms, images, annonces) appartiennent à Valve ou à l’éditeur de chaque jeu. Steam est une marque de Valve Corporation. GameChangelog n’est pas affilié à Valve.</p>
       <p class="muted" id="aboutVersion"></p>
       <div class="about-legal-links" role="group" data-i18n-aria="legalAria" aria-label="Documents légaux">
         <button type="button" class="btn ghost" data-doc="terms" data-i18n="legalTerms">CGU</button>

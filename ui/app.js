@@ -56,6 +56,26 @@ function t(key, vars) {
   return s;
 }
 
+/** Placeholder names are stored as "Jeu <appid>" until Steam gives the real name. */
+function gameName(raw) {
+  const m = /^Jeu\s+(\d+)$/i.exec(String(raw || ""));
+  return m ? t("gamePlaceholder", { id: m[1] }) : String(raw || "");
+}
+
+/** Host errors are short codes; show their translation, or the raw text for anything else. */
+function hostMsg(raw, fallbackKey) {
+  const s = String(raw || "");
+  if (!s) return t(fallbackKey);
+  return pack()[`hostErr_${s}`] || s;
+}
+
+function bugStatusLabel(status) {
+  if (status === "open") return t("bugOpen");
+  if (status === "watching") return t("bugWatching");
+  if (status === "done") return t("bugDone");
+  return String(status || "");
+}
+
 function localeTag() {
   return lang === "en" ? "en-US" : "fr-FR";
 }
@@ -93,6 +113,15 @@ function applyI18n() {
     if (key && pack()[key]) el.setAttribute("placeholder", pack()[key]);
   });
   syncLangSwitch();
+  // The kit's title bar is built in French: label its buttons in the current language.
+  [["toolWinMin", "winMin"], ["toolWinMax", "winMax"], ["toolWinClose", "winClose"]].forEach(([id, key]) => {
+    const btn = document.getElementById(id);
+    if (btn) {
+      btn.title = t(key);
+      btn.setAttribute("aria-label", t(key));
+    }
+  });
+  document.querySelector(".tool-titlebar .win-controls")?.setAttribute("aria-label", t("winControlsAria"));
   const hint = $("aboutUpdateHint");
   const chk = $("chkGithubUpdates");
   if (hint && chk) {
@@ -303,7 +332,7 @@ function renderWatchlist() {
         <div class="game-item ${active}${isHidden ? " is-hidden" : ""}" data-appid="${game.appid}">
           ${icon}
           <div>
-            <strong>${escapeHtml(game.name)}</strong>
+            <strong>${escapeHtml(gameName(game.name))}</strong>
             <small>${unreadLabel}</small>
           </div>
           <button class="fav-btn ${fav ? "on" : ""}" data-fav="${game.appid}" title="${escapeHtml(t("favTitle"))}">${fav ? "★" : "☆"}</button>
@@ -396,7 +425,7 @@ function renderFeed() {
           <div class="feed-top">
             <div>
               <h3>${escapeHtml(entry.title)}</h3>
-              <p class="muted">${escapeHtml(entry.game_name)} · ${relativeDate(entry.published_at)}</p>
+              <p class="muted">${escapeHtml(gameName(entry.game_name))} · ${relativeDate(entry.published_at)}</p>
             </div>
             <span class="badge">${escapeHtml(entry.source_label || entry.source || "Steam")}</span>
           </div>
@@ -424,10 +453,14 @@ async function openDetail(entryId) {
   );
   $("detailEmpty").hidden = true;
   $("detailView").hidden = false;
-  $("detailGame").textContent = entry.game_name || "";
+  $("detailGame").textContent = gameName(entry.game_name);
   $("detailTitle").textContent = entry.title || "";
   $("detailDate").textContent = formatDate(entry.published_at);
   $("detailSource").textContent = entry.source_label || entry.source || "Steam";
+  $("detailAttribution").textContent = t("detailAttribution", {
+    source: entry.source_label || "Steam",
+    game: gameName(entry.game_name),
+  });
   // content_html is allowlist-sanitized on the host; still only assign trusted fragment.
   $("detailContent").innerHTML = entry.content_html || `<p>${escapeHtml(t("detailNoContent"))}</p>`;
   $("detailContent").querySelectorAll("a").forEach((a) => {
@@ -508,7 +541,7 @@ function renderSearchResults(results) {
       <button class="search-item" data-appid="${game.appid}" data-name="${escapeHtml(game.name)}" data-icon="${escapeHtml(game.icon_url || "")}" data-store="${escapeHtml(game.store_url || "")}">
         ${safeHttpUrl(game.icon_url) ? `<img src="${escapeHtml(safeHttpUrl(game.icon_url))}" alt="" />` : '<div class="brand-icon" style="width:36px;height:36px;font-size:.7rem;">GC</div>'}
         <div>
-          <strong>${escapeHtml(game.name)}</strong>
+          <strong>${escapeHtml(gameName(game.name))}</strong>
           <div class="muted">${escapeHtml(t("searchAppId", { id: game.appid }))}</div>
         </div>
       </button>
@@ -559,7 +592,7 @@ async function addGameByAppId(raw) {
   const appid = Number(trimmed);
   const res = await api().add_game_by_appid(appid);
   if (!res?.ok) {
-    alert(res?.error || t("errAddAppId"));
+    alert(hostMsg(res?.error, "errAddAppId"));
     return;
   }
   $("addAppIdInput").value = "";
@@ -596,7 +629,7 @@ async function pollRefreshProgress() {
     const current = Number(res.current || 0);
     const percent = total > 0 ? Math.round((current / total) * 100) : 5;
     const label = res.game_name
-      ? t("loadingProgressNamed", { current, total, name: res.game_name })
+      ? t("loadingProgressNamed", { current, total, name: gameName(res.game_name) })
       : t("loadingProgress", { current, total });
     showLoading(true, label, percent);
     return;
@@ -606,7 +639,7 @@ async function pollRefreshProgress() {
   state.refreshTimer = null;
   showLoading(false);
   if (res.error) {
-    alert(t("errRefreshNamed", { err: res.error }));
+    alert(t("errRefreshNamed", { err: hostMsg(res.error, "errRefresh") }));
   }
   await loadWatchlist();
   await loadFeed();
@@ -733,7 +766,7 @@ async function importSteamLibrary(force = false) {
   }
   if (!start?.ok) {
     showLoading(false);
-    if (force) alert(start?.error || t("errImportLib"));
+    if (force) alert(hostMsg(start?.error, "errImportLib"));
     return { ok: false, imported: 0 };
   }
   if (!start.started) {
@@ -747,7 +780,7 @@ async function importSteamLibrary(force = false) {
 
   if (!res?.ok) {
     showLoading(false);
-    const msg = res?.error || t("errImportLib");
+    const msg = hostMsg(res?.error, "errImportLib");
     if (force) alert(msg);
     else console.warn("[GameChangelog] import:", msg);
     return { ok: false, imported: 0, error: msg };
@@ -794,7 +827,7 @@ function updateBugHint() {
   }
   const game = state.watchlist.find((g) => Number(g.appid) === Number(state.selectedAppid));
   hint.textContent = game
-    ? t("bugHintGame", { name: game.name })
+    ? t("bugHintGame", { name: gameName(game.name) })
     : t("bugHintAppId", { id: state.selectedAppid });
 }
 
@@ -818,7 +851,7 @@ function renderBugs() {
     .map((bug) => `
       <div class="bug-item" data-bug="${bug.id}">
         <h3>${escapeHtml(bug.title)}</h3>
-        <p class="muted">${escapeHtml(bug.game_name)} · ${escapeHtml(bug.status)} · ${escapeHtml(bug.updated_at || "")}</p>
+        <p class="muted">${escapeHtml(gameName(bug.game_name))} · ${escapeHtml(bugStatusLabel(bug.status))} · ${escapeHtml(bug.updated_at || "")}</p>
         <p>${escapeHtml(bug.body || "")}</p>
         <div class="bug-actions">
           <button type="button" class="btn ghost" data-bug-status="${bug.id}" data-status="open">${escapeHtml(t("bugOpen"))}</button>
@@ -876,7 +909,7 @@ function renderStatusDashboard(res) {
     .map((s) => `
       <div class="status-card">
         <div><span class="dot ${escapeHtml(s.status)}"></span><strong>${escapeHtml(s.name)}</strong></div>
-        <p class="muted">${escapeHtml(s.status)} · ${s.ms || 0} ms</p>
+        <p class="muted">${escapeHtml(t(`svc_${s.status}`))} · ${s.ms || 0} ms</p>
       </div>
     `)
     .join("");
@@ -890,7 +923,7 @@ function renderStatusDashboard(res) {
   list.innerHTML = games
     .map((g) => `
       <div class="game-status-item">
-        <strong>${g.favorite ? "★ " : ""}${escapeHtml(g.name)}</strong>
+        <strong>${g.favorite ? "★ " : ""}${escapeHtml(gameName(g.name))}</strong>
         <p class="muted">${g.installed ? t("installed") : t("notInstalled")}</p>
         <div class="game-status-actions">
           <button type="button" class="btn ${g.downdetector_exact ? "accent" : "ghost"}" data-open-url="${escapeHtml(allowedStatusUrl(g.downdetector_url, DD_STEAM_URL))}" title="${escapeHtml(g.downdetector_exact ? t("ddGamePage") : t("ddSteamFallback"))}">${escapeHtml(g.downdetector_exact ? t("ddGame") : t("ddSteam"))}</button>
