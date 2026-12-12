@@ -264,7 +264,6 @@ def _list_steam_users(steam_path: Path) -> list[dict[str, Any]]:
                 "steamid64": str(sid),
                 "account_id": account_id,
                 "most_recent": str(info.get("MostRecent") or "") == "1",
-                "persona": str(info.get("PersonaName") or "").strip(),
             }
         )
     rows.sort(key=lambda row: (not row["most_recent"], row["steamid64"]))
@@ -300,7 +299,7 @@ def _owned_appids_from_librarycache(steam_path: Path) -> tuple[list[int], dict[s
     """Merge librarycache across all local Steam accounts."""
     users = _list_steam_users(steam_path)
     meta: dict[str, Any] = {
-        "accounts": [],
+        "account_count": 0,
         "librarycache_empty": True,
         "hint": None,
     }
@@ -311,12 +310,7 @@ def _owned_appids_from_librarycache(steam_path: Path) -> tuple[list[int], dict[s
     merged: set[int] = set()
     for user in users:
         ids = _owned_appids_from_account_cache(steam_path, int(user["account_id"]))
-        meta["accounts"].append(
-            {
-                **user,
-                "owned_count": len(ids),
-            }
-        )
+        meta["account_count"] += 1
         merged.update(ids)
 
     if merged:
@@ -491,8 +485,8 @@ def _detect_owned_games_inner(
     owned_ids, cache_meta = _run_with_timeout(
         lambda: _owned_appids_from_librarycache(steam_path),
         3.0,
-        ([], {"librarycache_empty": True, "accounts": [], "hint": None}),
-    ) or ([], {"librarycache_empty": True, "accounts": [], "hint": None})
+        ([], {"librarycache_empty": True, "account_count": 0, "hint": None}),
+    ) or ([], {"librarycache_empty": True, "account_count": 0, "hint": None})
     if not isinstance(owned_ids, list):
         owned_ids = []
     name_cache = _load_name_cache(name_cache_path) if name_cache_path else {}
@@ -522,7 +516,7 @@ def _detect_owned_games_inner(
             "owned_count": len(owned_ids),
             "skipped_roots": skipped_roots,
             "needs_name_resolve": [g["appid"] for g in games if str(g.get("name") or "").startswith("Jeu ")],
-            "steam_accounts": cache_meta.get("accounts") or [],
+            "steam_account_count": int(cache_meta.get("account_count") or 0),
             "librarycache_empty": bool(cache_meta.get("librarycache_empty")),
             "hint": hint,
         }
@@ -535,7 +529,7 @@ def _detect_owned_games_inner(
         "owned_count": len(owned_ids),
         "skipped_roots": skipped_roots,
         "needs_name_resolve": [g["appid"] for g in games if str(g.get("name") or "").startswith("Jeu ")],
-        "steam_accounts": cache_meta.get("accounts") or [],
+        "steam_account_count": int(cache_meta.get("account_count") or 0),
         "librarycache_empty": bool(cache_meta.get("librarycache_empty")),
         "hint": hint,
     }

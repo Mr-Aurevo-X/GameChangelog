@@ -55,11 +55,11 @@ def is_remote_newer(remote: str | None, local: str | None) -> bool:
 
 
 def read_local_version(app_dir: Path) -> str | None:
-    roots = [Path(app_dir)]
+    # A frozen build reads only its own bundled copy, never a file dropped next to the exe.
     if getattr(sys, "frozen", False):
-        meipass = Path(getattr(sys, "_MEIPASS", ""))
-        if meipass.is_dir() and meipass not in roots:
-            roots.append(meipass)
+        roots = [Path(getattr(sys, "_MEIPASS", ""))]
+    else:
+        roots = [Path(app_dir)]
     for root in roots:
         path = root / "version.json"
         if not path.is_file():

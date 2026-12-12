@@ -395,13 +395,6 @@ class GameStore:
                 updated = int(cur.rowcount or 0)
         return {"ok": True, "updated": updated}
 
-    def export_meta(self) -> dict[str, Any]:
-        with self._lock:
-            with self._connect() as conn:
-                game_count = conn.execute("SELECT COUNT(*) AS n FROM games").fetchone()["n"]
-                entry_count = conn.execute("SELECT COUNT(*) AS n FROM changelogs").fetchone()["n"]
-        return {"games": game_count, "entries": entry_count}
-
     def is_watchlist_empty(self) -> bool:
         with self._lock:
             with self._connect() as conn:
@@ -421,6 +414,11 @@ class GameStore:
                     "INSERT INTO settings(key, value) VALUES(?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value",
                     (key, value),
                 )
+
+    def delete_setting(self, key: str) -> None:
+        with self._lock:
+            with self._connect() as conn:
+                conn.execute("DELETE FROM settings WHERE key = ?", (key,))
 
     def add_games_bulk(self, games: list[dict[str, Any]]) -> int:
         now = self._now_iso()

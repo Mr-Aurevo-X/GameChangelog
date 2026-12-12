@@ -51,13 +51,9 @@ def app_dir() -> Path:
 
 
 def ui_dir() -> Path:
-    external = app_dir() / "ui"
-    if (external / "index.html").is_file():
-        return external
+    # A frozen build serves only its bundled UI: a ui folder next to the exe is ignored.
     if getattr(sys, "frozen", False):
-        base = Path(getattr(sys, "_MEIPASS", app_dir()))
-        nested = base / "ui"
-        return nested if nested.is_dir() else base
+        return Path(getattr(sys, "_MEIPASS", app_dir())) / "ui"
     return app_dir() / "ui"
 
 
@@ -144,9 +140,6 @@ class Api(WindowChromeMixin):
             "finished_at": None,
         }
 
-    def set_window(self, window: Any) -> None:
-        WindowChromeMixin.set_window(self, window)
-
     def get_suite_settings(self) -> dict[str, Any]:
         return {
             "ok": True,
@@ -156,9 +149,6 @@ class Api(WindowChromeMixin):
             "version": read_local_version(app_dir()) or "",
             "checkGithubUpdates": is_github_update_check_enabled(),
         }
-
-    def get_suite_language(self) -> dict[str, Any]:
-        return {"ok": True, "language": resolve_suite_language()}
 
     def set_suite_language(self, language: str = "fr") -> dict[str, Any]:
         return write_suite_language(language)
@@ -215,16 +205,6 @@ class Api(WindowChromeMixin):
             return {"ok": True, "results": results}
         except Exception as exc:
             return {"ok": False, "error": str(exc), "results": []}
-
-    def lookup_steam_app(self, appid: int) -> dict[str, Any]:
-        try:
-            lang = "french" if resolve_suite_language() == "fr" else "english"
-            game = lookup_steam_app_or_placeholder(int(appid), language=lang)
-            if int(game.get("appid") or 0) <= 0:
-                return {"ok": False, "error": "AppID invalide", "game": None}
-            return {"ok": True, "game": game}
-        except Exception as exc:
-            return {"ok": False, "error": str(exc), "game": None}
 
     def add_game_by_appid(self, appid: int) -> dict[str, Any]:
         """Add any Steam AppID to the watchlist (no local library ownership required)."""
@@ -361,13 +341,6 @@ class Api(WindowChromeMixin):
         except Exception as exc:
             return {"ok": False, "error": str(exc)}
 
-    def get_steamdb_url(self, appid: int) -> dict[str, Any]:
-        try:
-            appid = int(appid)
-            return {"ok": True, "url": patchnotes_url(appid)}
-        except Exception as exc:
-            return {"ok": False, "error": str(exc)}
-
     def get_changelog(self, entry_id: str) -> dict[str, Any]:
         try:
             entry = self._store.get_changelog(str(entry_id))
@@ -499,11 +472,8 @@ class Api(WindowChromeMixin):
                 self._store.set_setting("steam_library_imported", "1")
             if detected.get("steam_path"):
                 self._store.set_setting("steam_path", str(detected["steam_path"]))
-            if detected.get("steam_accounts"):
-                self._store.set_setting(
-                    "steam_accounts_json",
-                    json.dumps(detected.get("steam_accounts") or [], ensure_ascii=False),
-                )
+            # Older versions kept the local Steam account list here: drop it.
+            self._store.delete_setting("steam_accounts_json")
 
             self._set_import_state(
                 running=False,
@@ -635,19 +605,6 @@ class Api(WindowChromeMixin):
             return {"ok": True, **info}
         except Exception as exc:
             return {"ok": False, "error": str(exc)}
-
-    def get_stats(self) -> dict[str, Any]:
-        try:
-            meta = self._store.export_meta()
-            return {"ok": True, **meta}
-        except Exception as exc:
-            return {"ok": False, "error": str(exc)}
-
-    def detect_steam_library(self) -> dict[str, Any]:
-        try:
-            return detect_owned_games(locale=resolve_suite_language())
-        except Exception as exc:
-            return {"ok": False, "error": str(exc), "games": []}
 
     def import_steam_library(self, force: bool = False) -> dict[str, Any]:
         """Start background import of the local Steam library."""
