@@ -2,6 +2,19 @@
 
 All notable changes to GameChangelog. Downloads: https://github.com/Mr-Aurevo-X/GameChangelog/releases
 
+## 1.1.0
+
+- License changed to GPL-3.0-or-later: GameChangelog is now free software with public source code. Versions 1.0.8 and earlier stay under the PolyForm Noncommercial License 1.0.0.
+- About shows the licence, the "without warranty" line, a link to the source code and the Steam / Valve notice. New `TERMS.md`, `PRIVACY.md`, `SECURITY.md`, `CONTRIBUTING.md`, `TRADEMARK.md` and `THIRD_PARTY_NOTICES.md`; the legal texts in the app are in French and English.
+- Every screen, error message and legal text is in French and English, including placeholder game names, service and bug states and the title bar buttons.
+- Each update post names its source and links to the original on Steam.
+- Security: strict Content-Security-Policy, Steam posts sanitised again before display, links in posts open in the browser only if they are http(s), the app serves only its bundled interface, and Steam account names are no longer kept on disk.
+- Title bar: minimise, maximise/restore and close work reliably, a maximised window keeps its place, the normal size comes back after restore, and dialogs are centred.
+- Donations: full legal text (voluntary, not a licence fee, irreversible), XRP without destination tag and XLM without memo, addresses checked against the published list.
+- Requests identify themselves as `GameChangelog/1.1.0` instead of a browser string.
+- The executable's file properties show the product name, publisher, copyright and version; the installer shows the GPL before installing and ships the licence and notices.
+- Removed unused code and files.
+
 ## 1.0.8
 
 - Smaller build: the exe is now built from a dedicated virtual environment and bundles only what GameChangelog uses (pywebview and its Windows backend), no unrelated Python packages.
