@@ -8,7 +8,7 @@
   "icon": "ui/brand-icon.ico",
   "privileges": "lowest",
   "url": "https://github.com/Mr-Aurevo-X/GameChangelog",
-  "extraFiles": ["LICENSE", "NOTICE"],
+  "extraFiles": ["LICENSE", "NOTICE", "THIRD_PARTY_NOTICES.md", "TRADEMARK.md"],
   "desktopIconChecked": false,
   "runAfterInstall": true,
   "closeRunningApp": true,
