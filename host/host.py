@@ -338,7 +338,6 @@ class Api(WindowChromeMixin):
                 for g in self._store.get_watchlist()
                 if int(g.get("hidden") or 0) != 1
             ]
-            # Prefer favorites + installed for the status list.
             preferred = [g for g in games if int(g.get("favorite") or 0) == 1 or int(g.get("installed") or 0) == 1]
             if not preferred:
                 preferred = games[:40]

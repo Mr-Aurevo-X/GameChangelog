@@ -106,12 +106,12 @@ if (-not $AppRoot) { $AppRoot = Split-Path $scriptDir -Parent }
 $AppRoot = (Resolve-Path -LiteralPath $AppRoot).Path
 if (-not $Config) { $Config = Join-Path $AppRoot 'installer\installer.json' }
 if (-not (Test-Path -LiteralPath $Config)) {
-  throw "Missing $Config - copy installer.example.json from installer-kit and fill it in."
+  throw "Missing $Config - copy installer.example.json from the installer kit and fill it in."
 }
 $cfg = Get-Content -LiteralPath $Config -Raw -Encoding UTF8 | ConvertFrom-Json
 
 $issMain = Join-Path $scriptDir 'app.iss'
-if (-not (Test-Path -LiteralPath $issMain)) { throw "Missing $issMain (sync installer-kit)." }
+if (-not (Test-Path -LiteralPath $issMain)) { throw "Missing $issMain (sync the installer kit)." }
 
 # ---- ISCC ---------------------------------------------------------------------------
 $iscc = Find-Iscc $IsccPath

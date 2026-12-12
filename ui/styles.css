@@ -48,7 +48,7 @@ body.frameless:not(.pcd-embed) .app {
   overflow: hidden;
 }
 
-/* Product name only — hide kit Atelier subtitle if a sync restores it. */
+/* The title bar shows the product name only, never a kit subtitle. */
 .tool-titlebar .tool-title em {
   display: none !important;
 }
