@@ -23,6 +23,10 @@ The app shows public data from Steam: game names, images and the update announce
 game's publisher posts on Steam. That content belongs to Valve or to the game's publisher. Each
 entry shows its source and links to the original page. It is shown for your personal information,
 as Steam provides it, with no guarantee that it is complete, accurate or available.
+Why the full text is shown: a patch note is only useful in full, and the app is a personal reader.
+It shows each post as Steam serves it through its public news and events feeds, to you alone, on
+your PC; it does not republish, host or sell it. Every post keeps its source, the line "owned by
+its author" and an "Open on Steam" button to the original; images stay on Steam's servers.
 The app uses no Steam account, password or API key.
 Steam and the Steam logo are trademarks and/or registered trademarks of Valve Corporation in the
 U.S. and/or other countries. GameChangelog is not affiliated with, endorsed or sponsored by Valve,

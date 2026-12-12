@@ -24,6 +24,11 @@ jour publiées sur Steam par l’éditeur de chaque jeu. Ces contenus appartienn
 l’éditeur du jeu. Chaque entrée indique sa source et renvoie à la page d’origine. Ils sont affichés
 pour votre information personnelle, tels que Steam les fournit, sans garantie qu’ils soient
 complets, exacts ou disponibles.
+Pourquoi le texte complet est affiché : une note de mise à jour n’est utile qu’en entier, et
+l’application est un lecteur personnel. Elle affiche chaque annonce telle que Steam la fournit par
+ses flux publics d’actualités et d’événements, pour vous seul, sur votre PC ; elle ne la republie,
+ne l’héberge ni ne la vend. Chaque annonce garde sa source, la mention « propriété de son auteur »
+et un bouton « Ouvrir sur Steam » vers l’original ; les images restent sur les serveurs de Steam.
 L’application n’utilise ni compte Steam, ni mot de passe, ni clé d’API.
 Steam et le logo Steam sont des marques commerciales et/ou des marques déposées de Valve
 Corporation aux États-Unis et/ou dans d’autres pays. GameChangelog n’est ni affilié à Valve,

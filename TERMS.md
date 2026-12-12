@@ -32,6 +32,14 @@ the game's publisher. The app shows where each entry comes from and links to the
 It is shown for your personal information, as Steam provides it, without any guarantee that it is
 complete, accurate or available.
 
+Why the full text of a post is shown: a patch note is only useful in full, and GameChangelog is a
+personal reader. It shows each post exactly as Steam serves it through its public news and events
+feeds, to you alone, on your PC; it does not republish it, host it, sell it or put ads around it.
+Every post keeps its attribution: the feed it comes from, the game, the line "owned by its author"
+and an **Open on Steam** button to the original. Images stay on Steam's servers. If a publisher
+or Valve asks for a post or a game to be left out, the app can be changed to show a short excerpt
+with a link instead.
+
 GameChangelog uses no Steam account, password or API key. Steam, SteamDB, steamstat.us and
 Downdetector can change or stop their services at any time.
 
