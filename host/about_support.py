@@ -21,14 +21,8 @@ _ALLOWED_SUPPORT_HOSTS = frozenset({"discord.com"})
 GAMECHANGELOG_REPO = "https://github.com/Mr-Aurevo-X/GameChangelog"
 DATA_DIR_NAME = "ChangeLog-Central"
 SETTINGS_DIR_NAME = "Mr-Aurevo-X"
-_CLONE_MARKERS = (
-    "dev central tree",
-    "01_hubs",
-    "02_shared_infrastructure",
-    "03_standalones",
-    "l'atelier windows",
-    "sources / sot",
-)
+# A folder that holds these (or sits below one that does) is a source checkout.
+_SOURCE_MARKERS = (".git", "GameChangelog.spec")
 
 
 def localappdata_root() -> Path:
@@ -48,8 +42,17 @@ def programs_install_dir() -> Path:
 
 
 def _looks_like_clone(path: Path) -> bool:
-    text = str(path).replace("/", "\\").lower()
-    return any(marker in text for marker in _CLONE_MARKERS)
+    try:
+        folder = path.resolve()
+    except OSError:
+        folder = path
+    for candidate in (folder, *folder.parents):
+        try:
+            if any((candidate / marker).exists() for marker in _SOURCE_MARKERS):
+                return True
+        except OSError:
+            continue
+    return False
 
 
 def read_user_settings() -> dict[str, Any]:
