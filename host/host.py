@@ -16,7 +16,13 @@ from typing import Any
 import webview
 
 from dedup import merge_entries
-from steam import fetch_game_changelogs, lookup_steam_app, lookup_steam_app_or_placeholder, search_games
+from steam import (
+    fetch_game_changelogs,
+    lookup_steam_app,
+    lookup_steam_app_or_placeholder,
+    sanitize_html_fragment,
+    search_games,
+)
 from steam_library import detect_owned_games, resolve_game_names
 from status import check_steam_services, game_status_links, steam_bug_forum_url
 from steamdb import patchnotes_url
@@ -347,6 +353,8 @@ class Api(WindowChromeMixin):
             if not entry:
                 return {"ok": False, "error": "Entrée introuvable"}
             entry = dict(entry)
+            # Rows cached by versions older than the sanitizer are cleaned again here.
+            entry["content_html"] = sanitize_html_fragment(str(entry.get("content_html") or ""))
             entry["steamdb_url"] = patchnotes_url(int(entry.get("appid") or 0))
             return {"ok": True, "entry": entry}
         except Exception as exc:

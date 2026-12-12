@@ -293,8 +293,9 @@ function renderWatchlist() {
         installed ? (unread > 0 ? t("unreadNew", { n: unread }) : t("installed")) : t("notInstalled"),
         bugs > 0 ? t("bugsCount", { n: bugs }) : null,
       ].filter(Boolean).join(" · ");
-      const icon = game.icon_url
-        ? `<img src="${escapeHtml(game.icon_url)}" alt="" />`
+      const iconSrc = safeHttpUrl(game.icon_url);
+      const icon = iconSrc
+        ? `<img src="${escapeHtml(iconSrc)}" alt="" />`
         : '<div class="brand-icon" style="width:40px;height:40px;font-size:.8rem;">GC</div>';
       const hideTitle = isHidden ? t("unhideTitle") : t("hideTitle");
       const hideMark = isHidden ? "↩" : "⊘";
@@ -429,6 +430,14 @@ async function openDetail(entryId) {
   $("detailSource").textContent = entry.source_label || entry.source || "Steam";
   // content_html is allowlist-sanitized on the host; still only assign trusted fragment.
   $("detailContent").innerHTML = entry.content_html || `<p>${escapeHtml(t("detailNoContent"))}</p>`;
+  $("detailContent").querySelectorAll("a").forEach((a) => {
+    a.addEventListener("click", (ev) => {
+      // Links in a post open in the default browser, never inside the app window.
+      ev.preventDefault();
+      const href = safeHttpUrl(a.getAttribute("href"));
+      if (href) window.open(href, "_blank");
+    });
+  });
   const icon = $("detailIcon");
   const iconUrl = safeHttpUrl(entry.icon_url || "");
   if (iconUrl) {
@@ -497,7 +506,7 @@ function renderSearchResults(results) {
     .map(
       (game) => `
       <button class="search-item" data-appid="${game.appid}" data-name="${escapeHtml(game.name)}" data-icon="${escapeHtml(game.icon_url || "")}" data-store="${escapeHtml(game.store_url || "")}">
-        ${game.icon_url ? `<img src="${escapeHtml(game.icon_url)}" alt="" />` : '<div class="brand-icon" style="width:36px;height:36px;font-size:.7rem;">GC</div>'}
+        ${safeHttpUrl(game.icon_url) ? `<img src="${escapeHtml(safeHttpUrl(game.icon_url))}" alt="" />` : '<div class="brand-icon" style="width:36px;height:36px;font-size:.7rem;">GC</div>'}
         <div>
           <strong>${escapeHtml(game.name)}</strong>
           <div class="muted">${escapeHtml(t("searchAppId", { id: game.appid }))}</div>
