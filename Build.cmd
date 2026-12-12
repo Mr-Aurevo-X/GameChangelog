@@ -27,9 +27,14 @@ REM other apps cannot corrupt it.
 set "PYINSTALLER_CONFIG_DIR=%~dp0build\pyinstaller-cache"
 
 if exist "dist\GameChangelog.exe" del /q "dist\GameChangelog.exe"
+REM PyInstaller looks for DLLs on PATH: keep it to Windows so other tools' copies never ship.
+set "SAVED_PATH=%PATH%"
+set "PATH=%SystemRoot%\System32;%SystemRoot%"
 "%VENV_PY%" -m PyInstaller --noconfirm --clean GameChangelog.spec
+set "BUILD_ERR=%ERRORLEVEL%"
+set "PATH=%SAVED_PATH%"
 REM A failed build can leave an older dist\GameChangelog.exe behind: never package it.
-if errorlevel 1 (
+if not "%BUILD_ERR%"=="0" (
   echo Build failed.
   exit /b 1
 )
