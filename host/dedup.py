@@ -1,7 +1,10 @@
 # Copyright (C) 2026 Mr-Aurevo-X
 # SPDX-License-Identifier: GPL-3.0-or-later
 
-"""Deduplication helpers for changelog entries."""
+"""Deduplication helpers for changelog entries.
+
+Two posts about one patch are one patch: the richer copy stays, its echo steps aside.
+"""
 
 from __future__ import annotations
 
