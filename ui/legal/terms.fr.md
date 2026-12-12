@@ -1,43 +1,53 @@
-# Conditions générales d’utilisation — GameChangelog
+Conditions d’utilisation — GameChangelog
+Éditeur : Mr-Aurevo-X · Produit : GameChangelog
 
-Éditeur : Mr-Aurevo-X  
-Produit : GameChangelog  
-Copyright (c) 2026 Mr-Aurevo-X. Tous droits réservés.
+Ces conditions décrivent la façon dont GameChangelog est fourni. Elles ne restreignent pas les
+droits que la licence vous donne.
 
-Les présentes CGU s’appliquent à **GameChangelog**, édité par Mr-Aurevo-X. Les mêmes conditions sont affichées dans le panneau À propos. Le fichier anglais `LICENSE` (PolyForm Noncommercial 1.0.0) est la licence. Ce document ajoute les règles d’usage. Ce n’est pas une seconde licence.
+1. Licence
+GameChangelog est un logiciel libre sous licence publique générale GNU, version 3 ou (à votre
+choix) toute version ultérieure (GPL-3.0-or-later, fichier LICENSE). Vous pouvez l’utiliser pour
+tout usage, l’étudier, le modifier et le partager, modifié ou non, aux conditions de cette licence.
+Code source : https://github.com/Mr-Aurevo-X/GameChangelog
+Versions officielles : les Releases GitHub de ce dépôt. Les versions publiées avant la 1.1.0
+restent sous leur licence d’origine (PolyForm Noncommercial 1.0.0).
+Noms et icônes : TRADEMARK.md.
 
-## 1. Licence
+2. Aucune garantie
+GameChangelog est fourni en l’état, sans aucune garantie, dans la mesure permise par la loi
+(articles 15 et 16 de la GPL). Mr-Aurevo-X n’est pas responsable des versions modifiées
+distribuées par d’autres.
 
-Usage **non commercial** gratuit selon `LICENSE`. Revente, encapsulage payant, SaaS payant ou sous-licence : interdits sans accord écrit séparé.
+3. Contenus Steam
+L’application affiche des données publiques de Steam : noms de jeux, images et annonces de mise à
+jour publiées sur Steam par l’éditeur de chaque jeu. Ces contenus appartiennent à Valve ou à
+l’éditeur du jeu. Chaque entrée indique sa source et renvoie à la page d’origine. Ils sont affichés
+pour votre information personnelle, tels que Steam les fournit, sans garantie qu’ils soient
+complets, exacts ou disponibles.
+L’application n’utilise ni compte Steam, ni mot de passe, ni clé d’API.
+Steam et le logo Steam sont des marques commerciales et/ou des marques déposées de Valve
+Corporation aux États-Unis et/ou dans d’autres pays. GameChangelog n’est ni affilié à Valve,
+SteamDB, steamstat.us ou Downdetector, ni approuvé ou parrainé par eux.
 
-Binaires officiels : page Releases GitHub du dépôt GameChangelog sur https://github.com/Mr-Aurevo-X.
+4. Aucune mise à jour garantie
+Aucune obligation de publier de nouvelles versions ou des correctifs. Pas de mise à jour
+automatique : quand la vérification facultative trouve une version plus récente, l’application
+propose seulement d’ouvrir sa page. Vous l’installez vous-même.
 
-Conserver les mentions de copyright et en-têtes source. Ne pas retirer les textes À propos / légaux.
+5. Versions non signées
+Windows peut signaler une application inconnue : les versions officielles ne sont pas signées.
+C’est un avertissement de réputation SmartScreen, pas un verdict antivirus. Chaque release indique
+le SHA-256 de ses fichiers pour vérifier votre téléchargement.
 
-## 2. Aucune mise à jour garantie
+6. Dons
+Les dons sont volontaires. Ce n’est pas un prix de licence et ils n’achètent ni support, ni mise à
+jour, ni aucun droit. Ils ne sont pas remboursables : les transactions crypto sont irréversibles.
+Vérifiez l’adresse et le réseau avant d’envoyer. Copiez les adresses depuis l’application ou depuis
+https://github.com/Mr-Aurevo-X#user-content-support, jamais depuis une capture d’écran.
 
-Le logiciel est livré comme un ensemble **autonome et fonctionnel**. L’éditeur n’a **aucune obligation** de fournir des versions futures, correctifs, adaptations OS ou maintenance. Pas de mise à jour automatique in-app : l’application peut afficher une notification si GitHub Latest est plus récent, avec un lien navigateur vers la release. Une nouvelle version se prend manuellement.
+7. Signalements et contributions
+Les issues sont bienvenues. Les pull requests ne sont pas acceptées. Problème de sécurité :
+SECURITY.md (signalement privé).
 
-## 3. « En l’état » / « selon disponibilité »
-
-LE LOGICIEL EST FOURNI **EN L’ÉTAT** ET **SELON DISPONIBILITÉ**, SANS GARANTIE D’AUCUNE SORTE.
-
-Vous assumez **100 %** du risque lié à l’exécution, la configuration, l’hébergement et l’isolation. Si un tiers modifie le logiciel et redistribue une version cassée ou nuisible, Mr-Aurevo-X n’est pas responsable de ce fork, de cet hébergement, ni de cet usage.
-
-## 4. Responsabilité de l’utilisateur
-
-Quand l’application propose une action système destructive, elle vous demande de la confirmer ; ce choix reste le vôtre. Point de restauration / sauvegarde recommandé. Les fonctions réseau ne contactent que les **cibles que vous saisissez** ou les services listés dans `PRIVACY.md`.
-
-Windows peut afficher « potentiellement dangereux » ou « Windows a protégé votre ordinateur » : les binaires officiels ne sont pas signés Authenticode (pas de certificat éditeur payant). C’est un avertissement de réputation SmartScreen, pas un verdict antivirus. Chaque release indique le SHA-256 de ses fichiers pour vérifier un téléchargement.
-
-## 5. Soutien facultatif
-
-Liens Discord, dons crypto : **volontaires**. Un don n’est pas un prix de licence et n’achète ni support ni mises à jour. Un clic quitte l’application locale.
-
-## 6. Inner-source fermé
-
-Les dépôts publics sont des **distributions en lecture seule**. Pas de PR, pas d’issues, pas de contributions externes (`CONTRIBUTING.md`).
-
-## 7. Droit applicable
-
-Droit français. Litiges : tribunaux compétents du domicile de l’éditeur, sous réserve des règles d’ordre public.
+8. Droit applicable
+Droit français, sous réserve des règles impératives de protection du consommateur de votre pays.

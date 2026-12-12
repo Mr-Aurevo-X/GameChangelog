@@ -1,43 +1,51 @@
-# Terms of Use — GameChangelog
+Terms of use — GameChangelog
+Publisher: Mr-Aurevo-X · Product: GameChangelog
 
-Publisher: Mr-Aurevo-X  
-Product: GameChangelog  
-Copyright (c) 2026 Mr-Aurevo-X. All rights reserved.
+These terms describe how GameChangelog is provided. They do not restrict the rights the license
+gives you.
 
-These terms apply to **GameChangelog**, published by Mr-Aurevo-X. The same terms are shown in the app's About panel. The English `LICENSE` (PolyForm Noncommercial 1.0.0) is the license grant. These terms add operational rules. They are not a second license.
+1. License
+GameChangelog is free software under the GNU General Public License, version 3 or (at your option)
+any later version (GPL-3.0-or-later, file LICENSE). You may use it for any purpose, study and change
+it, and share it, changed or not, under the conditions of that license.
+Source code: https://github.com/Mr-Aurevo-X/GameChangelog
+Official builds: the GitHub Releases of that repository. Releases published before version 1.1.0
+remain under their original license (PolyForm Noncommercial 1.0.0).
+Names and icons: TRADEMARK.md.
 
-## 1. License
+2. No warranty
+GameChangelog is provided as is, without warranty of any kind, to the extent permitted by
+applicable law (sections 15 and 16 of the GPL). Mr-Aurevo-X is not responsible for modified
+versions distributed by others.
 
-Use is free for **non-commercial** purposes under `LICENSE`. Commercial resale, paid wrapping, paid SaaS, or sublicensing requires a separate written agreement.
+3. Steam content
+The app shows public data from Steam: game names, images and the update announcements that each
+game's publisher posts on Steam. That content belongs to Valve or to the game's publisher. Each
+entry shows its source and links to the original page. It is shown for your personal information,
+as Steam provides it, with no guarantee that it is complete, accurate or available.
+The app uses no Steam account, password or API key.
+Steam and the Steam logo are trademarks and/or registered trademarks of Valve Corporation in the
+U.S. and/or other countries. GameChangelog is not affiliated with, endorsed or sponsored by Valve,
+SteamDB, steamstat.us or Downdetector.
 
-Official binaries: the GitHub Releases page of the GameChangelog repository under https://github.com/Mr-Aurevo-X.
+4. No updates guaranteed
+No obligation to publish future versions or fixes. No automatic updater: when the optional version
+check finds a newer release, the app only offers to open its page. You install it yourself.
 
-You must keep copyright notices and source headers. You must not strip About / legal text.
+5. Unsigned builds
+Windows may warn that the app is unknown: official builds are not code-signed. That is a
+SmartScreen reputation warning, not an antivirus verdict. Each release lists the SHA-256 of its
+files so you can check your download.
 
-## 2. No updates guaranteed
+6. Donations
+Donations are voluntary. They are not a license fee and buy no support, update or right. They
+cannot be refunded: crypto transactions are irreversible. Check the address and the network before
+sending. Copy addresses from the app or from https://github.com/Mr-Aurevo-X#user-content-support,
+never from a screenshot.
 
-The software is delivered as a finished, standalone build. The publisher has **no obligation** to provide future versions, patches, OS compatibility fixes, or long-term maintenance. There is no in-app automatic updater. The app may show a notice when GitHub Latest is newer, with a browser link to that release. You install a newer build yourself.
+7. Issues and contributions
+Issues are welcome. Pull requests are not accepted. Security problems: SECURITY.md (private
+reporting).
 
-## 3. As-is / as-available — total disclaimer
-
-THE SOFTWARE IS PROVIDED **AS IS** AND **AS AVAILABLE**, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED.
-
-You assume **100%** of the risk for how you run, configure, host, isolate, and operate the program, including on modified forks. If a third party alters the software and redistributes a broken or harmful version, Mr-Aurevo-X is not liable for that fork, that hosting, or that use.
-
-## 4. User responsibility
-
-Where the app offers destructive system actions, it asks you to confirm them; you remain responsible for that choice. Take a restore point / backup before sensitive operations. Network features contact only the **targets you enter** or the services listed in `PRIVACY.md`.
-
-Windows may flag the app as potentially unsafe: binaries are not Authenticode-signed (no paid publisher certificate). That is a SmartScreen reputation warning, not an antivirus verdict. Each release lists the SHA-256 of its files so you can check a download.
-
-## 5. Optional support
-
-Discord and crypto tip links are **voluntary**. Donations are not a license fee and do not buy support, updates, or extra rights. Clicking those links leaves the local app.
-
-## 6. Closed inner-source
-
-Public repositories are **read-only distributions**. Pull requests, issues, and external contributions are not accepted (`CONTRIBUTING.md`).
-
-## 7. Governing law
-
-French law. Disputes: competent courts of the publisher’s domicile, subject to mandatory consumer rules.
+8. Governing law
+French law, subject to the mandatory consumer protection rules of your country.

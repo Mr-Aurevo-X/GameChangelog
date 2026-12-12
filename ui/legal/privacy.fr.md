@@ -1,30 +1,40 @@
-Politique de confidentialité / RGPD — GameChangelog
+Confidentialité — GameChangelog
 Éditeur : Mr-Aurevo-X · Produit : GameChangelog
-Copyright © 2026 Mr-Aurevo-X. Tous droits réservés.
 
-1. Collecte par l’éditeur : aucune
-Mr-Aurevo-X ne collecte pas de données personnelles sur ses serveurs. Pas de tracker analytics, pas de télémétrie crash, pas de compte utilisateur, pas de minage d’usage en arrière-plan.
+Pas de compte, pas d’analytics, pas de télémétrie, pas de serveur Mr-Aurevo-X. Mr-Aurevo-X ne
+reçoit rien de l’application. Ce qu’elle conserve reste sur votre PC.
 
-Sans collecte, traitement, stockage ni transmission vers un serveur Mr-Aurevo-X, les droits RGPD qui supposent un fichier côté éditeur (accès / effacement serveur) ne s’appliquent pas. Vous pouvez désinstaller le logiciel et supprimer les réglages locaux à tout moment.
+Réseau (chaque requête envoie votre adresse IP et un User-Agent au service concerné) :
+- store.steampowered.com (Valve) : recherche de jeu (le texte saisi), noms de jeux et événements de
+  mise à jour (AppID Steam, langue, code pays FR pour la recherche), vérification d’état.
+- api.steampowered.com (Valve) : actualités de vos jeux, liste des noms de jeux (cache de 7 jours),
+  vérification d’état.
+- steamcommunity.com, login.steampowered.com (Valve) : vérification d’état uniquement.
+- Serveurs d’images Steam et hébergeurs d’images utilisés dans une annonce : icônes et images.
+- api.github.com (GitHub, Microsoft) : au démarrage, si « Vérifier les nouvelles versions sur
+  GitHub » est activé (À propos, activé par défaut). Rien n’est téléchargé.
+Aucun compte Steam, mot de passe, SteamID ni clé d’API n’est envoyé.
+Les liens cliqués (Steam, SteamDB, Downdetector, steamstat.us, GitHub, Discord) s’ouvrent dans
+votre navigateur, sous la politique de ces sites.
 
-2. Architecture local-first
-Exécution locale sous Windows (interface rendue par Microsoft Edge WebView2). Préférences : dossier d’installation et/ou %LOCALAPPDATA%\Mr-Aurevo-X. Résultats : là où vous les enregistrez.
+Lu sur votre PC, jamais envoyé : votre installation Steam locale (dossier Steam lu dans le
+registre, bibliothèques, manifestes des jeux installés, liste des comptes Steam du PC servant
+uniquement à trouver leur cache de bibliothèque, et noms des fichiers de ce cache). Seuls les AppID
+obtenus quittent le PC. Les noms et identifiants de compte ne sont ni conservés ni envoyés.
 
-Certaines apps Mr-Aurevo-X utilisent le réseau pour des fonctions précises, quand vous les utilisez. La liste ci-dessous couvre toute la suite : seules les fonctions réellement présentes dans GameChangelog s’y appliquent, et son README les indique.
+Conservé sur votre PC :
+- %LOCALAPPDATA%\ChangeLog-Central\gamechangelog.db : liste suivie, annonces en cache, état
+  lu / non lu, vos notes de bugs, chemin de votre dossier Steam.
+- %LOCALAPPDATA%\ChangeLog-Central\steam_names.json, steam_applist.json : cache des noms de jeux.
+- %LOCALAPPDATA%\Mr-Aurevo-X\user-settings.json : langue et choix de vérification des versions
+  (partagé par les apps Mr-Aurevo-X).
+- GameChangelog.exe.WebView2 à côté de l’application : données temporaires, supprimées à la
+  fermeture.
 
-3. Exceptions réseau (pas de télémétrie éditeur)
-- Notification de nouvelle version : comparaison de version locale vs GitHub Latest (pas de téléchargement).
-- Trad-X : Google Translate via deep_translator — le texte quitte le PC.
-- Traffic réputation (opt-in) : URLhaus / AbuseIPDB (+ liens VirusTotal / Talos).
-- Tests NetAdmin / NetMap : hôtes que vous saisissez.
-- Métriques Accueil : 127.0.0.1 uniquement.
-- Bouton Discord : site de l’opérateur. Dons crypto : copie locale d’adresses (pas de navigation).
+Tout supprimer : désinstallez l’application, supprimez %LOCALAPPDATA%\ChangeLog-Central, puis
+user-settings.json si vous n’utilisez plus d’autres apps Mr-Aurevo-X.
 
-WifiKey affiche des clés déjà présentes sur le PC ; elles ne partent pas vers Mr-Aurevo-X. Presse-papiers / nettoyage / désinstall : chemins locaux que vous validez.
+Les dons copient seulement une adresse dans le presse-papiers. Le bouton Discord ouvre votre
+navigateur.
 
-4. Liens de soutien
-Un clic Discord quitte l’app (politique Discord). Les dons crypto restent locaux (copie presse-papiers).
-
-5. Contact
-GitHub : https://github.com/Mr-Aurevo-X
-Discord (facultatif) : https://discord.com/users/406891052516114442
+Contact : https://github.com/Mr-Aurevo-X/GameChangelog/issues

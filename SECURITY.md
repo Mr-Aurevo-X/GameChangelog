@@ -1,62 +1,39 @@
-# Security Policy — GameChangelog
+# Security policy — GameChangelog
 
-## Scope (EN)
+## Scope
 
-**GameChangelog** is a **local Windows** desktop app (Python + WebView2).  
-There is **no** Mr-Aurevo-X backend, **no** account, and **no** telemetry.
+GameChangelog is a local Windows desktop app (Python, interface rendered by Microsoft Edge
+WebView2). It runs with normal user rights. There is no Mr-Aurevo-X server, no account and no
+telemetry. Your watchlist, changelog cache and bug notes stay in
+`%LOCALAPPDATA%\ChangeLog-Central\`. The network calls the app makes are listed in
+[PRIVACY.md](PRIVACY.md).
 
-Your watchlist, changelog cache and bug notes stay in `%LOCALAPPDATA%\ChangeLog-Central\`.  
-They are **not** sent to Mr-Aurevo-X.
+Official builds: only the Releases of <https://github.com/Mr-Aurevo-X/GameChangelog>
+(`GameChangelog-Setup-<version>.exe`). Modified copies distributed by others are not covered.
 
-Outbound network (when it happens):
-- Steam APIs you trigger (store search, news, events, names, server status)
-- **Optional** read-only GitHub **Latest release** check (opt-out in About)
-- Browser opens you start: Steam / SteamDB / Downdetector / Releases
-- Support links (Discord / dons crypto) only when you click
+**In scope:** problems in this repository's code or official builds, for example: script
+injection through Steam content shown in the app, network calls to hosts other than the ones
+listed in `PRIVACY.md`, the page being able to open or run something it should not, reading or
+writing local files outside the app's own folders.
 
-Official builds: only Releases on **https://github.com/Mr-Aurevo-X/GameChangelog** (`GameChangelog-Setup-<version>.exe`).  
-Forks / modified copies are **not** covered by this policy.
+**Out of scope:** malware already on the PC, downloads from other sites, SmartScreen warnings on
+unsigned builds, outages of Steam, GitHub or the status sites, and actions you start yourself
+(opening a store page, syncing your Steam library).
 
-## Périmètre (FR)
+## Reporting
 
-App **locale** Windows. Pas de serveur Mr-Aurevo-X, pas de compte, pas de télémétrie.  
-Listes et cache : `%LOCALAPPDATA%\ChangeLog-Central\` — **pas** envoyés à l’éditeur.
+Please report security problems **privately** with a GitHub Security Advisory:
+<https://github.com/Mr-Aurevo-X/GameChangelog/security/advisories/new>
 
-Sorties réseau possibles :
-- API Steam que **tu** lances (recherche, news, events, noms, statut)
-- vérif. version GitHub **désactivable** (À propos) — lecture seule, **rien** ne se télécharge tout seul
-- pages Steam / SteamDB / Downdetector / Releases **au clic**
-- dons / Discord **au clic**
+Do not open a public issue with exploit details. You can expect a first answer within a few
+weeks; this is a one-person project.
 
-Builds officielles uniquement : Releases de ce dépôt. Les forks modifiés ne sont **pas** couverts.
+## Hardening
 
-## Threat model
-
-**In scope:** issues in **this** repository’s code / official zip that could lead to unexpected network egress, path traversal, command injection, or reading local data **beyond** the intended Steam / GitHub calls.
-
-**Out of scope:** malware already on the machine, fake downloads from third parties, Windows / SmartScreen on unsigned binaries, Steam / Downdetector / GitHub outages, misuse of features you explicitly start (opening a store page, syncing Steam, checking status).
-
-**Dans le périmètre :** failles de **ce** dépôt / zip officiel (sortie réseau inattendue, traversal, injection, fuite locale hors usage prévu).  
-**Hors périmètre :** malware déjà présent, faux zip ailleurs, SmartScreen (binaire non signé), pannes Steam / GitHub, actions que tu lances volontairement.
-
-## Reporting / Signalement
-
-Prefer a **private GitHub Security Advisory** on this repository:  
-https://github.com/Mr-Aurevo-X/GameChangelog/security/advisories/new
-
-Do **not** open a public issue or pull request with exploit details.  
-This repo is a **read-only** distribution (`CONTRIBUTING.md`) — a private advisory is the **only** accepted security channel.
-
-Préférez une **advisory privée** GitHub. Ne publiez pas de détails d’exploit en issue / PR.  
-Dépôt en **lecture seule** : l’advisory privée est le **seul** canal sécurité accepté.
-
-## Hardening (high level)
-
-- Support / GitHub release hosts are allowlisted in code
-- Downdetector / status links are restricted to known hosts
-- No in-app download or install from GitHub
-
-## Dependencies
-
-Review Dependabot / dependency alerts on this repo when enabled.  
-No auto-install of app updates.
+- Steam content (news and events) is cleaned on the app side before display: a short list of
+  allowed tags, `http(s)` links and images only, no scripts or event attributes. The page also has
+  a Content Security Policy that blocks scripts from anywhere but the app.
+- The installed app loads its interface only from inside its own executable.
+- Links opened from the app go to the default browser. Support, release and status links are
+  checked against a fixed list of hosts; the app never downloads or installs anything.
+- The donation window copies addresses only from the list built into the app.

@@ -1,27 +1,38 @@
 # Trademark policy — Mr-Aurevo-X / GameChangelog
 
-Copyright (c) 2026 Mr-Aurevo-X. All rights reserved.
+The code of GameChangelog is licensed under GPL-3.0-or-later (`LICENSE`). This policy is only
+about names and logos. It does not limit your right to use, study, change or redistribute the code
+under the GPL; as section 7(e) of the GPL allows, it declines to grant rights to these marks.
 
-The PolyForm Noncommercial License 1.0.0 does **not** grant trademark rights.
+## Marks
 
-## Names and marks
+- the name **Mr-Aurevo-X**;
+- the name **GameChangelog**, and the names of the other official Mr-Aurevo-X apps (including
+  **PC Command**);
+- the official logos and app icons (`ui/brand-icon.ico`, `ui/vendor/pc-command-kit/brand/`).
 
-The following are reserved to Mr-Aurevo-X:
+## Modified versions (forks)
 
-- **Mr-Aurevo-X**
-- **GameChangelog**
-- **PC Command** and the product names of the other official Mr-Aurevo-X apps
-- Official logos, icons (`brand-icon`, app marks), and the in-app support buttons (Discord / crypto tips)
+If you distribute a modified version:
 
-## Permitted non-commercial forks
+1. **Rename it and replace the icons.** Do not use "GameChangelog", "Mr-Aurevo-X" or a confusingly
+   similar name, and do not present your version as official.
+2. Keep the copyright and license notices, as the GPL requires.
+3. You are **asked** (not required) to replace the donation addresses and the Discord link with
+   your own, or remove them, so that users are not confused about who they are supporting.
 
-If you modify and redistribute the software under the LICENSE (non-commercial only):
+Unmodified copies of an official release may keep the name and icons.
 
-1. Keep every copyright notice, SPDX header, and `Required Notice` line.
-2. **Remove** all branding above: names, logos, icons, window titles that imply official origin, and donation / Discord buttons.
-3. Do not present the fork as an official Mr-Aurevo-X or GameChangelog product.
-4. Do not use confusingly similar names.
+Saying that your project is "based on GameChangelog by Mr-Aurevo-X" is fine.
+
+## Third-party marks
+
+Steam and the Steam logo are trademarks and/or registered trademarks of Valve Corporation in the
+U.S. and/or other countries. SteamDB, steamstat.us, Downdetector and Discord belong to their
+owners. GameChangelog uses these names only to say which service a piece of data or a link comes
+from; it does not use their logos and is not affiliated with, endorsed or sponsored by them. This
+policy grants no right to any of these marks.
 
 ## Contact
 
-GitHub: https://github.com/Mr-Aurevo-X
+<https://github.com/Mr-Aurevo-X>

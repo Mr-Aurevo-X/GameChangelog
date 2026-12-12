@@ -1,7 +1,18 @@
 Licences / notices — GameChangelog
 
-Code Mr-Aurevo-X : PolyForm Noncommercial License 1.0.0 (`LICENSE`). Marque : `TRADEMARK.md`.
+GameChangelog : GPL-3.0-or-later (fichier LICENSE, texte complet de la GNU GPL v3).
+Code source : https://github.com/Mr-Aurevo-X/GameChangelog
+Noms et icônes : TRADEMARK.md.
 
-Les composants tiers intégrés ou utilisés par GameChangelog (moteur, bibliothèques, polices, sources de données) restent sous leurs licences amont. La liste complète, avec chaque licence, figure dans le fichier `NOTICE` livré avec GameChangelog.
+Fourni en l’état, sans aucune garantie, dans la mesure permise par la loi (articles 15 et 16 de la
+GPL).
 
-Logiciel fourni sans mise à jour automatique et sans engagement de versions futures.
+Les composants tiers intégrés gardent leurs propres licences, toutes compatibles avec la GPL :
+Python 3.13 (PSF-2.0), pywebview (BSD-3-Clause), pythonnet et clr_loader (MIT), bottle (MIT),
+proxy_tools (MIT), setuptools (MIT), packaging (Apache-2.0 OR BSD-2-Clause), cffi (MIT-0), pycparser (BSD-3-Clause), typing_extensions (PSF-2.0),
+SQLite (domaine public), OpenSSL (Apache-2.0), libffi (MIT), SDK Microsoft WebView2 et runtime
+Visual C++ (licences Microsoft), chargeur PyInstaller (GPL-2.0-or-later avec exception), polices
+Outfit et JetBrains Mono (SIL OFL 1.1).
+
+La liste complète, avec versions et sources, est dans THIRD_PARTY_NOTICES.md, livré avec
+l’application et dans le dépôt source.

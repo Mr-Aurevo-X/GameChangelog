@@ -1,30 +1,37 @@
-Privacy Policy / GDPR — GameChangelog
+Privacy — GameChangelog
 Publisher: Mr-Aurevo-X · Product: GameChangelog
-Copyright © 2026 Mr-Aurevo-X. All rights reserved.
 
-1. Publisher collection: none
-Mr-Aurevo-X does not collect personal data on its servers. No analytics tracker, no crash-reporting telemetry, no user account, no background data mining.
+No account, no analytics, no telemetry, no Mr-Aurevo-X server. Mr-Aurevo-X receives nothing from
+the app. What it keeps stays on your PC.
 
-Because the publisher does not gather, process, store, or transmit personal data to any Mr-Aurevo-X server, GDPR rights that assume a publisher-side filing do not apply. You may uninstall and delete local settings anytime.
+Network (each request sends your IP address and a User-Agent to that service):
+- store.steampowered.com (Valve): game search (the text you type), game names and update events
+  (Steam AppIDs, language, country code FR for search), status check.
+- api.steampowered.com (Valve): news for your games, game name list (cached 7 days), status check.
+- steamcommunity.com, login.steampowered.com (Valve): status check only.
+- Steam image servers and image hosts used inside an update post: icons and post images.
+- api.github.com (GitHub, Microsoft): at start-up, if "Check for new versions on GitHub" is on
+  (About, on by default). Nothing is downloaded.
+No Steam account, password, SteamID or API key is ever sent.
+Links you click (Steam, SteamDB, Downdetector, steamstat.us, GitHub, Discord) open in your browser,
+under those sites' policies.
 
-2. Local-first architecture
-Runs locally on Windows (interface rendered by Microsoft Edge WebView2). Preferences: install folder and/or %LOCALAPPDATA%\Mr-Aurevo-X. Outputs: where you save them.
+Read on your PC, never sent: your local Steam installation (Steam folder from the registry,
+library folders, installed game manifests, the list of Steam accounts on this PC used only to find
+their library cache, and the file names of that cache). Only the resulting AppIDs leave the PC.
+Account names and IDs are neither stored nor sent.
 
-Some Mr-Aurevo-X apps use the network for specific features when you use them. The list below covers the whole suite: only the features that GameChangelog actually has apply to it, and its README says which ones.
+Stored on your PC:
+- %LOCALAPPDATA%\ChangeLog-Central\gamechangelog.db: watchlist, cached update posts, read state,
+  your bug notes, the path of your Steam folder.
+- %LOCALAPPDATA%\ChangeLog-Central\steam_names.json, steam_applist.json: game name cache.
+- %LOCALAPPDATA%\Mr-Aurevo-X\user-settings.json: language and update-check choice (shared by
+  Mr-Aurevo-X apps).
+- GameChangelog.exe.WebView2 next to the app: temporary data, deleted when the app closes.
 
-3. Network exceptions (not publisher telemetry)
-- Release notice: compare local version to GitHub Latest (no download).
-- Trad-X: Google Translate via deep_translator — text leaves this PC.
-- Traffic reputation (opt-in): URLhaus / AbuseIPDB (+ VirusTotal / Talos links).
-- NetAdmin / NetMap tests: hosts you type.
-- Accueil metrics: 127.0.0.1 only.
-- Discord button: that operator’s site. Crypto tips: local address copy (no navigation).
+Delete everything: uninstall the app, delete %LOCALAPPDATA%\ChangeLog-Central, then
+user-settings.json if you no longer use other Mr-Aurevo-X apps.
 
-WifiKey shows keys already on the PC; they are not sent to Mr-Aurevo-X. Clipboard / cleanup / uninstall: local paths you confirm.
+Donations only copy an address to your clipboard. The Discord button opens your browser.
 
-4. Support links
-Opening Discord leaves the app (Discord’s privacy policy). Crypto tips stay local (clipboard copy).
-
-5. Contact
-GitHub: https://github.com/Mr-Aurevo-X
-Discord (optional): https://discord.com/users/406891052516114442
+Contact: https://github.com/Mr-Aurevo-X/GameChangelog/issues
