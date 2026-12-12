@@ -11,10 +11,14 @@
     fr: {
       same_as_eth: "même adresse qu’ETH",
       same_as_sol: "même adresse que SOL",
+      no_tag: "pas de destination tag",
+      no_memo: "pas de mémo",
     },
     en: {
       same_as_eth: "same address as ETH",
       same_as_sol: "same address as SOL",
+      no_tag: "no destination tag",
+      no_memo: "no memo",
     },
   };
 
@@ -349,6 +353,7 @@
         name: "XRP",
         network: "XRP Ledger",
         address: "rEtVrJSb3BTANFKT2aTCS9jUahp74v3U6K",
+        note: "no_tag",
       },
       {
         id: "xlm",
@@ -356,6 +361,7 @@
         name: "Stellar",
         network: "Stellar",
         address: "GDISSPFVTPNKMVMX5OSNJBLS2DYBMP4ZTBPRSORHWXI4NJHFS5KKSBRN",
+        note: "no_memo",
       },
     ],
   };
