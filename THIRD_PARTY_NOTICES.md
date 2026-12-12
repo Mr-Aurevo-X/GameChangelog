@@ -57,5 +57,4 @@ are the ones `Build.cmd` installs from `requirements.txt` into `.venv`.
 
 ## Own assets
 
-The app icons (`ui/brand-icon.ico`, `ui/vendor/pc-command-kit/brand/`) are Mr-Aurevo-X marks:
-see `TRADEMARK.md`.
+The app icon (`ui/brand-icon.ico`) is a Mr-Aurevo-X mark: see `TRADEMARK.md`.

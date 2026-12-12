@@ -667,31 +667,6 @@ function dismissLoading() {
   showLoading(false);
 }
 
-async function pollImportProgress() {
-  const res = await api().get_import_progress();
-  if (!res) return null;
-
-  // Wait until a real import session has started or finished.
-  if (res.running) {
-    const label = res.phase === "import" ? t("loadingImport") : t("loadingDetect");
-    showLoading(true, label, res.phase === "import" ? 35 : 12);
-    return null;
-  }
-
-  if (!res.done) {
-    return null;
-  }
-
-  clearInterval(state.importTimer);
-  state.importTimer = null;
-
-  if (res.error) {
-    return { ok: false, imported: 0, error: res.error };
-  }
-
-  return { ok: true, imported: Number(res.imported || 0) };
-}
-
 function waitForImport(timeoutMs = 12000) {
   return new Promise((resolve) => {
     const startedAt = Date.now();

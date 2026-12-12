@@ -8,7 +8,6 @@ from __future__ import annotations
 import html
 import json
 import re
-from concurrent.futures import ThreadPoolExecutor, as_completed
 from html.parser import HTMLParser
 from typing import Any
 from urllib.error import HTTPError, URLError
@@ -423,19 +422,3 @@ def fetch_game_changelogs(appid: int) -> list[dict[str, Any]]:
     general_news = fetch_news_entries(appid, patch_only=False, count=40)
     events = fetch_event_entries(appid, count=80)
     return patch_news + general_news + events
-
-
-def fetch_games_changelogs(appids: list[int], *, max_workers: int = 4) -> dict[int, list[dict[str, Any]]]:
-    results: dict[int, list[dict[str, Any]]] = {}
-    if not appids:
-        return results
-    workers = max(1, min(max_workers, len(appids)))
-    with ThreadPoolExecutor(max_workers=workers) as pool:
-        futures = {pool.submit(fetch_game_changelogs, appid): appid for appid in appids}
-        for future in as_completed(futures):
-            appid = futures[future]
-            try:
-                results[appid] = future.result()
-            except Exception:
-                results[appid] = []
-    return results

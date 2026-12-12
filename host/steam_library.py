@@ -270,11 +270,6 @@ def _list_steam_users(steam_path: Path) -> list[dict[str, Any]]:
     return rows
 
 
-def _most_recent_steamid64(steam_path: Path) -> str | None:
-    users = _list_steam_users(steam_path)
-    return users[0]["steamid64"] if users else None
-
-
 def _owned_appids_from_account_cache(steam_path: Path, account_id: int) -> list[int]:
     cache_dir = steam_path / "userdata" / str(account_id) / "config" / "librarycache"
     if not cache_dir.is_dir():

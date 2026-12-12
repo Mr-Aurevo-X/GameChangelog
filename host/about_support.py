@@ -4,14 +4,14 @@
 """GameChangelog About helpers — support URLs, update opt-out, labeled local paths."""
 from __future__ import annotations
 
-import hub_update
-
 import json
 import os
 import sys
 import urllib.parse
 from pathlib import Path
 from typing import Any
+
+import donations
 
 SUPPORT_URLS: dict[str, str] = {
     "discord": "https://discord.com/users/406891052516114442",
@@ -125,17 +125,16 @@ def open_support_url(kind: str) -> dict[str, Any]:
         return {"ok": False, "error": str(exc), "url": url}
 
 
-
 def list_crypto_donations() -> dict[str, Any]:
-    return hub_update.list_crypto_donations()
+    return donations.list_crypto_donations()
 
 
 def copy_crypto_address(asset_id: str) -> dict[str, Any]:
-    return hub_update.copy_crypto_address(asset_id)
+    return donations.copy_crypto_address(asset_id)
 
 
 def _resolve_install_dir() -> Path | None:
-    """Frozen exe parent, or Programs install — never a monorepo / clone path."""
+    """Frozen exe parent, or Programs install — never a source checkout."""
     if getattr(sys, "frozen", False):
         try:
             parent = Path(sys.executable).resolve().parent
@@ -155,7 +154,7 @@ def _resolve_install_dir() -> Path | None:
 
 
 def about_local_paths(app_dir: Path | None = None) -> dict[str, Any]:
-    """Labeled absolute paths for About — never expose monorepo / clone."""
+    """Absolute paths for About (the page labels them by id); never a source checkout."""
     _ = app_dir
     entries: list[dict[str, Any]] = []
 
@@ -164,26 +163,20 @@ def about_local_paths(app_dir: Path | None = None) -> dict[str, Any]:
         entries.append(
             {
                 "id": "app",
-                "label": "Install GameChangelog (dossier de l’exe)",
                 "path": str(install_dir),
-                "hint": "Dossier de GameChangelog.exe — à supprimer pour désinstaller.",
             }
         )
 
     entries.append(
         {
             "id": "data",
-            "label": "Données GameChangelog",
             "path": str(data_dir_path()),
-            "hint": r"%LOCALAPPDATA%\ChangeLog-Central — watchlist, cache changelogs, bugs.",
         }
     )
     entries.append(
         {
             "id": "settings",
-            "label": "Préférences (accent, langue, vérif. maj)",
             "path": str(user_settings_path()),
-            "hint": "Fichier partagé Mr-Aurevo-X — à garder si d’autres apps l’utilisent.",
         }
     )
     return {"ok": True, "paths": entries, "repoUrl": GAMECHANGELOG_REPO}

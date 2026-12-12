@@ -9,7 +9,7 @@ under the GPL; as section 7(e) of the GPL allows, it declines to grant rights to
 - the name **Mr-Aurevo-X**;
 - the name **GameChangelog**, and the names of the other official Mr-Aurevo-X apps (including
   **PC Command**);
-- the official logos and app icons (`ui/brand-icon.ico`, `ui/vendor/pc-command-kit/brand/`).
+- the official logo and app icon (`ui/brand-icon.ico`).
 
 ## Modified versions (forks)
 
