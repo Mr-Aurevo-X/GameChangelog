@@ -22,7 +22,7 @@ Prerelease tags named `*-beta.*` (GitHub prerelease flag). Expect breakage. Not 
 
 ## Nightly / Dev
 
-Convention only: `nightly-YYYYMMDD`. No public automated nightly pipeline in this inner-source model. Dev builds stay with the owner.
+Convention only: `nightly-YYYYMMDD`. There is no automated nightly pipeline; build from source to test unreleased changes.
 
 ## Isolation
 
