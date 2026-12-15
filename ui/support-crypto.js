@@ -40,7 +40,7 @@
       btn: "Dons crypto",
     },
     en: {
-      title: "Crypto donations",
+      title: "Crypto tips",
       blurb:
         "Optional donations to support the project. Copy the address from this table, never from a screenshot.",
       terms:
@@ -53,7 +53,7 @@
       copied: "Address copied.",
       fail: "Could not copy.",
       empty: "No addresses available.",
-      btn: "Crypto donations",
+      btn: "Crypto tips",
     },
   };
 
