@@ -2,6 +2,14 @@
 
 All notable changes to GameChangelog. Downloads: https://github.com/Mr-Aurevo-X/GameChangelog/releases
 
+## 1.1.1
+
+- About and the shared interface files carry the GPL notice; the window resize edges no longer get in the way of the window buttons, and dialogs are centred.
+- English: "Crypto tips", "Copy URL", "Open release"; French: « Notes de patch ».
+- Legal: the in-app terms now say they are governed by Belgian law, like `TERMS.md`.
+
+Windows builds are not code-signed; SmartScreen may warn. Each asset is listed with its SHA-256 in `SHA256SUMS.txt`.
+
 ## 1.1.0
 
 - License changed to GPL-3.0-or-later: GameChangelog is now free software with public source code. Versions 1.0.8 and earlier stay under the PolyForm Noncommercial License 1.0.0.
