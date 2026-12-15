@@ -55,4 +55,4 @@ Les issues sont bienvenues. Les pull requests ne sont pas acceptées. Problème 
 SECURITY.md (signalement privé).
 
 8. Droit applicable
-Droit français, sous réserve des règles impératives de protection du consommateur de votre pays.
+Droit belge, sous réserve des règles impératives de protection du consommateur de votre pays.
