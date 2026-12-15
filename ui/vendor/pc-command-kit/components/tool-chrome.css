@@ -1,3 +1,7 @@
+/*
+ * Copyright (C) 2026 Mr-Aurevo-X
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ */
 /* Standalone tool windows — custom frameless chrome (no OS caption).
  * Drag via window_start_drag; resize via pointer-driven get/set_window_bounds
  * (SetWindowPos), with window_start_resize fallback (needs WS_THICKFRAME).
@@ -203,15 +207,16 @@ body.pcd-embed .tool-resize-edges {
   display: none;
 }
 
-/* Edges hug the window border. The window buttons start 6px from the top and about
-   9px from the right (28px buttons centred in the 40px bar): the edges stop before them,
-   or a click on MIN / MAX / CLOSE, or a double-click on the bar, would start a resize. */
+/* Inset grips — avoid fighting WinForms shadow / DWM outer edge. */
+/* Edges hug the window border. The window buttons start 6px from the top (28px buttons
+   centred in the 40px bar) and about 8px from the right: the edges stop before them, or a
+   click on MIN / MAX / CLOSE, or a double-click on the bar, would start a resize. */
 .tool-resize-edge.n { top: 0; left: 8px; right: 8px; height: 5px; cursor: ns-resize; }
 .tool-resize-edge.s { bottom: 0; left: 8px; right: 8px; height: 6px; cursor: ns-resize; }
 .tool-resize-edge.e { top: 8px; right: 0; bottom: 8px; width: 6px; cursor: ew-resize; }
 .tool-resize-edge.w { top: 8px; left: 0; bottom: 8px; width: 6px; cursor: ew-resize; }
-.tool-resize-edge.nw { top: 0; left: 0; width: 6px; height: 6px; cursor: nwse-resize; }
-.tool-resize-edge.ne { top: 0; right: 0; width: 6px; height: 6px; cursor: nesw-resize; }
+.tool-resize-edge.nw { top: 0; left: 0; width: 8px; height: 5px; cursor: nwse-resize; }
+.tool-resize-edge.ne { top: 0; right: 0; width: 8px; height: 5px; cursor: nesw-resize; }
 .tool-resize-edge.sw { bottom: 0; left: 0; width: 8px; height: 8px; cursor: nesw-resize; }
 .tool-resize-edge.se { bottom: 0; right: 0; width: 8px; height: 8px; cursor: nwse-resize; }
 
