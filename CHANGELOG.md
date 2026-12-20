@@ -2,6 +2,15 @@
 
 All notable changes to GameChangelog. Downloads: https://github.com/Mr-Aurevo-X/GameChangelog/releases
 
+## 1.1.2
+
+Security patch release.
+
+- Security: the interface can call only the app's own listed functions; Steam news is rebuilt from a list of allowed HTML tags before display.
+- Crypto tips: the dialog now works the same way in every app; the Discord and tips buttons no longer open twice per click; XRP and XLM are shown with no destination tag or memo.
+
+Windows builds are not code-signed; SmartScreen may warn. Each asset is listed with its SHA-256 in `SHA256SUMS.txt`.
+
 ## 1.1.1
 
 - About and the shared interface files carry the GPL notice; the window resize edges no longer get in the way of the window buttons, and dialogs are centred.
