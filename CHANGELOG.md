@@ -2,6 +2,14 @@
 
 All notable changes to GameChangelog. Downloads: https://github.com/Mr-Aurevo-X/GameChangelog/releases
 
+## 1.1.3
+
+Security patch release.
+
+- Build: the executable is no longer compressed with UPX, which some antivirus engines wrongly flag as suspicious packing.
+
+Windows builds are not code-signed; SmartScreen may warn. Each asset is listed with its SHA-256 in `SHA256SUMS.txt`.
+
 ## 1.1.2
 
 Security patch release.
