@@ -10,9 +10,13 @@ Do NOT install a Win32 WndProc NCHITTEST subclass — that path blacks out WebVi
 from __future__ import annotations
 
 import ctypes
+import inspect
+import logging
 import sys
 import time
+from collections.abc import Callable, Iterable
 from ctypes import Structure, byref, c_long, wintypes
+from types import FunctionType, MappingProxyType
 from typing import Any
 
 import webview
@@ -306,22 +310,158 @@ class WindowChromeMixin:
         return set_window_bounds(hwnd, int(x), int(y), int(w), int(h), tuple(min_size))
 
 
+# Window methods of WindowChromeMixin that the title bar (hub-chrome.js) calls.
+WINDOW_API = (
+    "get_window_bounds",
+    "set_window_bounds",
+    "window_close",
+    "window_minimize",
+    "window_start_drag",
+    "window_start_resize",
+    "window_toggle_maximize",
+)
+
+
+def _page_call(method: Callable[..., Any]) -> Callable[..., Any]:
+    """A plain function that calls method: nothing in it leads back to the Api object."""
+
+    def call(*args: Any) -> Any:
+        return method(*args)
+
+    # The resolver also follows the function's own attributes ("name.__globals__.clear",
+    # "name.__builtins__.update"): give it a globals dict and builtins of its own, empty.
+    call = FunctionType(call.__code__, {"__builtins__": {}}, method.__name__, None, call.__closure__)
+    sig = inspect.signature(method)
+    # pywebview drops the first parameter it reads (self) and passes the rest to the page.
+    self_param = inspect.Parameter("self", inspect.Parameter.POSITIONAL_OR_KEYWORD)
+    call.__signature__ = sig.replace(parameters=[self_param, *sig.parameters.values()])  # type: ignore[attr-defined]
+    call.__name__ = call.__qualname__ = method.__name__
+    return call
+
+
+class PageApi:
+    """The js_api object pywebview gets: the listed methods of the real Api, and nothing else.
+
+    pywebview 6.2 lists for the page the public methods of js_api and, recursively, of its
+    public attributes. Its call resolver (webview.util.js_bridge_call) is wider: it follows
+    any dotted name with getattr, private and dunder names included, so a script in the
+    page could call "_window.load_url", "__setattr__" or "list_drives.__self__._hw".
+    This object answers only the names of its list, with functions that do not lead back
+    to the Api; every other name is an AttributeError, which the resolver turns into
+    "does not exist".
+    """
+
+    __slots__ = ("_calls",)
+
+    def __init__(self, target: Any, names: Iterable[str]) -> None:
+        calls: dict[str, Callable[..., Any]] = {}
+        for name in names:
+            method = getattr(target, name, None) if name.isidentifier() and not name.startswith("_") else None
+            if not inspect.ismethod(method):
+                raise ValueError(f"not a public method of the API: {name!r}")
+            calls[name] = _page_call(method)
+        object.__setattr__(self, "_calls", MappingProxyType(calls))
+
+    def __getattribute__(self, name: str) -> Any:
+        calls = object.__getattribute__(self, "_calls")
+        try:
+            return calls[name]
+        except KeyError:
+            raise AttributeError(name) from None
+
+    def __setattr__(self, name: str, value: Any) -> None:
+        raise AttributeError(name)
+
+    def __delattr__(self, name: str) -> None:
+        raise AttributeError(name)
+
+    def __dir__(self) -> list[str]:
+        return sorted(object.__getattribute__(self, "_calls"))
+
+
+# Calls pywebview's own scripts make: only the move of a .pywebview-drag-region (index.html).
+# State sync, DOM events and async callbacks are not used by the tools and stay refused.
+_PYWEBVIEW_INTERNAL = frozenset({"pywebviewMoveWindow"})
+_bridge_names: set[str] = set()
+_log = logging.getLogger(__name__)
+
+
+def _move_params_ok(param: Any) -> bool:
+    return (
+        isinstance(param, list)
+        and len(param) == 2
+        and all(isinstance(v, (int, float)) and not isinstance(v, bool) for v in param)
+    )
+
+
+def bridge_call_allowed(func_name: Any, param: Any) -> bool:
+    """True for a simple whitelisted name, or a pywebview internal call with sane params."""
+    if not isinstance(func_name, str):
+        return False
+    if func_name in _PYWEBVIEW_INTERNAL:
+        return func_name != "pywebviewMoveWindow" or _move_params_ok(param)
+    return func_name in _bridge_names
+
+
+def _guard(original: Callable[..., Any]) -> Callable[..., Any]:
+    if getattr(original, "_whitelist_guard", False):
+        return original
+
+    def js_bridge_call(window: Any, func_name: Any, param: Any, value_id: Any) -> Any:
+        if not bridge_call_allowed(func_name, param):
+            _log.warning("Refused a call from the page: not in the API whitelist")
+            return None
+        return original(window, func_name, param, value_id)
+
+    js_bridge_call._whitelist_guard = True  # type: ignore[attr-defined]
+    return js_bridge_call
+
+
+def install_bridge_guard(names: Iterable[str]) -> None:
+    """Put a whitelist in front of pywebview's js_bridge_call (webview.util and the backends).
+
+    pywebview resolves each call of the page with getattr along the dotted name, private
+    and dunder names included (get_nested_attribute). Only simple names (no dot) of the
+    whitelist, plus _PYWEBVIEW_INTERNAL, get through. The backends import js_bridge_call
+    from webview.util when they load: patching webview.util before webview.start() covers
+    them, and a backend already loaded is patched too.
+    """
+    names = list(names)
+    for name in names:
+        if not name.isidentifier() or name.startswith("_"):
+            raise ValueError(f"not a simple public name: {name!r}")
+    _bridge_names.update(names)
+    import webview.util as webview_util
+
+    webview_util.js_bridge_call = _guard(webview_util.js_bridge_call)
+    for mod_name, module in list(sys.modules.items()):
+        if mod_name.startswith("webview.platforms.") and hasattr(module, "js_bridge_call"):
+            module.js_bridge_call = _guard(module.js_bridge_call)
+
+
 def create_tool_window(
     *,
     title: str,
     url: str,
     js_api: Any,
+    page_api: Iterable[str],
     width: int = TOOL_WIDTH,
     height: int = TOOL_HEIGHT,
     min_size: tuple[int, int] = TOOL_MIN_SIZE,
     background_color: str = "#06070c",
     **extra: Any,
 ) -> Any:
-    """Create a frameless, resizable tool window and bind js_api._window."""
+    """Create a frameless, resizable tool window and bind js_api._window.
+
+    The page reaches only the methods named in page_api (see PageApi and
+    install_bridge_guard).
+    """
+    page_api = tuple(page_api)
+    install_bridge_guard(page_api)
     kwargs: dict[str, Any] = dict(
         title=title,
         url=url,
-        js_api=js_api,
+        js_api=PageApi(js_api, page_api),
         width=int(width),
         height=int(height),
         min_size=tuple(min_size),

@@ -40,7 +40,7 @@ from about_support import (
     set_suite_language as write_suite_language,
 )
 from release_notice import check_latest, open_release_url, read_local_version
-from window_chrome import WindowChromeMixin, create_tool_window
+from window_chrome import WINDOW_API, WindowChromeMixin, create_tool_window
 
 APP_TITLE = "Game Changelog"
 DEFAULT_ACCENT = "#e03545"
@@ -661,6 +661,46 @@ class Api(WindowChromeMixin):
             return {"ok": False, "error": str(exc), "should_import": False}
 
 
+# Public Api methods the UI calls (ui/*.js); the title bar methods come from WINDOW_API.
+PAGE_API = (
+    "add_bug",
+    "add_game",
+    "add_game_by_appid",
+    "check_latest_release",
+    "copy_crypto_address",
+    "delete_bug",
+    "get_about_local_paths",
+    "get_bug_links",
+    "get_bugs",
+    "get_changelog",
+    "get_feed",
+    "get_import_progress",
+    "get_last_refresh_info",
+    "get_refresh_progress",
+    "get_status_dashboard",
+    "get_suite_settings",
+    "get_update_check_pref",
+    "get_watchlist",
+    "import_steam_library",
+    "list_crypto_donations",
+    "mark_all_read",
+    "mark_read",
+    "open_release_page",
+    "open_support_url",
+    "refresh_all",
+    "refresh_game",
+    "remove_game",
+    "resolve_placeholder_names",
+    "search_games",
+    "set_favorite",
+    "set_hidden",
+    "set_suite_language",
+    "set_update_check_pref",
+    "should_import_steam_library",
+    "update_bug_status",
+)
+
+
 def main() -> None:
     index = ui_dir() / "index.html"
     if not index.is_file():
@@ -671,6 +711,7 @@ def main() -> None:
         title=f"{APP_TITLE}",
         url=index.as_uri(),
         js_api=api,
+        page_api=WINDOW_API + PAGE_API,
         width=1280,
         height=820,
         min_size=(960, 620),

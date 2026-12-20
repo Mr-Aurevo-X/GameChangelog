@@ -329,15 +329,15 @@ function renderWatchlist() {
       const hideTitle = isHidden ? t("unhideTitle") : t("hideTitle");
       const hideMark = isHidden ? "↩" : "⊘";
       return `
-        <div class="game-item ${active}${isHidden ? " is-hidden" : ""}" data-appid="${game.appid}">
+        <div class="game-item ${active}${isHidden ? " is-hidden" : ""}" data-appid="${escapeHtml(game.appid)}">
           ${icon}
           <div>
             <strong>${escapeHtml(gameName(game.name))}</strong>
             <small>${unreadLabel}</small>
           </div>
-          <button class="fav-btn ${fav ? "on" : ""}" data-fav="${game.appid}" title="${escapeHtml(t("favTitle"))}">${fav ? "★" : "☆"}</button>
-          <button class="hide-btn" data-hide="${game.appid}" title="${escapeHtml(hideTitle)}">${hideMark}</button>
-          <button class="game-remove" data-remove="${game.appid}" title="${escapeHtml(t("removeTitle"))}">✕</button>
+          <button class="fav-btn ${fav ? "on" : ""}" data-fav="${escapeHtml(game.appid)}" title="${escapeHtml(t("favTitle"))}">${fav ? "★" : "☆"}</button>
+          <button class="hide-btn" data-hide="${escapeHtml(game.appid)}" title="${escapeHtml(hideTitle)}">${hideMark}</button>
+          <button class="game-remove" data-remove="${escapeHtml(game.appid)}" title="${escapeHtml(t("removeTitle"))}">✕</button>
         </div>
       `;
     })
@@ -461,8 +461,10 @@ async function openDetail(entryId) {
     source: entry.source_label || "Steam",
     game: gameName(entry.game_name),
   });
-  // content_html is allowlist-sanitized on the host; still only assign trusted fragment.
-  $("detailContent").innerHTML = entry.content_html || `<p>${escapeHtml(t("detailNoContent"))}</p>`;
+  // content_html is allowlist-sanitized on the host; sanitized again here before it reaches the DOM.
+  $("detailContent").innerHTML = entry.content_html
+    ? sanitizeNewsHtml(entry.content_html)
+    : `<p>${escapeHtml(t("detailNoContent"))}</p>`;
   $("detailContent").querySelectorAll("a").forEach((a) => {
     a.addEventListener("click", (ev) => {
       // Links in a post open in the default browser, never inside the app window.
@@ -491,6 +493,62 @@ function escapeHtml(value) {
     .replaceAll("<", "&lt;")
     .replaceAll(">", "&gt;")
     .replaceAll('"', "&quot;");
+}
+
+const NEWS_TAGS = new Set([
+  "p", "br", "b", "strong", "i", "em", "u", "ul", "ol", "li", "h1", "h2", "h3", "h4",
+  "blockquote", "a", "img", "span", "div", "code", "pre", "hr",
+  "table", "thead", "tbody", "tr", "td", "th",
+]);
+const NEWS_DROP_WITH_CONTENT = new Set(["script", "style", "template", "noscript", "iframe", "object", "embed"]);
+
+/** Only https URLs (images). */
+function safeHttpsUrl(value) {
+  const href = safeHttpUrl(value);
+  return href.startsWith("https://") ? href : "";
+}
+
+/**
+ * Rebuild untrusted news HTML from an allow-list: unknown elements are unwrapped (text kept),
+ * every attribute is dropped except href on <a> (http/https) and src/alt on <img> (https).
+ * Returns an HTML string made only of nodes created here.
+ */
+function sanitizeNewsHtml(html) {
+  const doc = new DOMParser().parseFromString(String(html || ""), "text/html");
+  const out = document.createElement("div");
+  const copy = (src, dst) => {
+    for (const node of Array.from(src.childNodes)) {
+      if (node.nodeType === Node.TEXT_NODE) {
+        dst.appendChild(document.createTextNode(node.nodeValue));
+        continue;
+      }
+      if (node.nodeType !== Node.ELEMENT_NODE) continue;
+      const tag = node.tagName.toLowerCase();
+      if (NEWS_DROP_WITH_CONTENT.has(tag)) continue;
+      if (!NEWS_TAGS.has(tag)) {
+        copy(node, dst);
+        continue;
+      }
+      const el = document.createElement(tag);
+      if (tag === "a") {
+        const href = safeHttpUrl(node.getAttribute("href"));
+        if (href) {
+          el.setAttribute("href", href);
+          el.setAttribute("rel", "noopener noreferrer");
+          el.setAttribute("target", "_blank");
+        }
+      } else if (tag === "img") {
+        const src = safeHttpsUrl(node.getAttribute("src"));
+        if (!src) continue;
+        el.setAttribute("src", src);
+        el.setAttribute("alt", node.getAttribute("alt") || "");
+      }
+      if (tag !== "img" && tag !== "br" && tag !== "hr") copy(node, el);
+      dst.appendChild(el);
+    }
+  };
+  copy(doc.body, out);
+  return out.innerHTML;
 }
 
 /** Allow only http(s) URLs for window.open / img src. */
@@ -538,7 +596,7 @@ function renderSearchResults(results) {
   root.innerHTML = results
     .map(
       (game) => `
-      <button class="search-item" data-appid="${game.appid}" data-name="${escapeHtml(game.name)}" data-icon="${escapeHtml(game.icon_url || "")}" data-store="${escapeHtml(game.store_url || "")}">
+      <button class="search-item" data-appid="${escapeHtml(game.appid)}" data-name="${escapeHtml(game.name)}" data-icon="${escapeHtml(game.icon_url || "")}" data-store="${escapeHtml(game.store_url || "")}">
         ${safeHttpUrl(game.icon_url) ? `<img src="${escapeHtml(safeHttpUrl(game.icon_url))}" alt="" />` : '<div class="brand-icon" style="width:36px;height:36px;font-size:.7rem;">GC</div>'}
         <div>
           <strong>${escapeHtml(gameName(game.name))}</strong>
@@ -849,15 +907,15 @@ function renderBugs() {
   }
   root.innerHTML = state.bugs
     .map((bug) => `
-      <div class="bug-item" data-bug="${bug.id}">
+      <div class="bug-item" data-bug="${escapeHtml(bug.id)}">
         <h3>${escapeHtml(bug.title)}</h3>
         <p class="muted">${escapeHtml(gameName(bug.game_name))} · ${escapeHtml(bugStatusLabel(bug.status))} · ${escapeHtml(bug.updated_at || "")}</p>
         <p>${escapeHtml(bug.body || "")}</p>
         <div class="bug-actions">
-          <button type="button" class="btn ghost" data-bug-status="${bug.id}" data-status="open">${escapeHtml(t("bugOpen"))}</button>
-          <button type="button" class="btn ghost" data-bug-status="${bug.id}" data-status="watching">${escapeHtml(t("bugWatching"))}</button>
-          <button type="button" class="btn ghost" data-bug-status="${bug.id}" data-status="done">${escapeHtml(t("bugDone"))}</button>
-          <button type="button" class="btn ghost" data-bug-del="${bug.id}">${escapeHtml(t("bugDelete"))}</button>
+          <button type="button" class="btn ghost" data-bug-status="${escapeHtml(bug.id)}" data-status="open">${escapeHtml(t("bugOpen"))}</button>
+          <button type="button" class="btn ghost" data-bug-status="${escapeHtml(bug.id)}" data-status="watching">${escapeHtml(t("bugWatching"))}</button>
+          <button type="button" class="btn ghost" data-bug-status="${escapeHtml(bug.id)}" data-status="done">${escapeHtml(t("bugDone"))}</button>
+          <button type="button" class="btn ghost" data-bug-del="${escapeHtml(bug.id)}">${escapeHtml(t("bugDelete"))}</button>
         </div>
       </div>
     `)
@@ -909,7 +967,7 @@ function renderStatusDashboard(res) {
     .map((s) => `
       <div class="status-card">
         <div><span class="dot ${escapeHtml(s.status)}"></span><strong>${escapeHtml(s.name)}</strong></div>
-        <p class="muted">${escapeHtml(t(`svc_${s.status}`))} · ${s.ms || 0} ms</p>
+        <p class="muted">${escapeHtml(t(`svc_${s.status}`))} · ${escapeHtml(String(s.ms || 0))} ms</p>
       </div>
     `)
     .join("");
