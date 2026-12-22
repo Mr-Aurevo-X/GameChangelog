@@ -4,6 +4,8 @@
 
 from __future__ import annotations
 
+import json
+import os
 import sys
 import tempfile
 import unittest
@@ -34,6 +36,40 @@ class DonationTests(unittest.TestCase):
         )
         self.assertFalse(donations.copy_crypto_address("not-an-asset")["ok"])
         self.assertFalse(donations.copy_crypto_address("")["ok"])
+
+
+class SharedSettingsTests(unittest.TestCase):
+    def setUp(self) -> None:
+        self._tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self._tmp.cleanup)
+        self._old = os.environ.get("LOCALAPPDATA")
+        os.environ["LOCALAPPDATA"] = self._tmp.name
+
+        def restore() -> None:
+            if self._old is None:
+                os.environ.pop("LOCALAPPDATA", None)
+            else:
+                os.environ["LOCALAPPDATA"] = self._old
+
+        self.addCleanup(restore)
+        self.path = about_support.user_settings_path()
+        self.path.parent.mkdir(parents=True)
+
+    def test_unreadable_file_is_left_untouched(self) -> None:
+        for broken in (b'{"accent": "#e03545",', b'["not", "an", "object"]'):
+            self.path.write_bytes(broken)
+            self.assertFalse(about_support.set_suite_language("en")["ok"])
+            self.assertFalse(about_support.set_github_update_check(False)["ok"])
+            self.assertEqual(self.path.read_bytes(), broken)
+
+    def test_merge_keeps_unknown_keys_and_leaves_no_temp_file(self) -> None:
+        self.path.write_text('{"accent": "#e03545"}', encoding="utf-8")
+        self.assertTrue(about_support.set_suite_language("en")["ok"])
+        self.assertEqual(
+            json.loads(self.path.read_text(encoding="utf-8")),
+            {"accent": "#e03545", "language": "en"},
+        )
+        self.assertEqual([p.name for p in self.path.parent.iterdir()], ["user-settings.json"])
 
 
 if __name__ == "__main__":

@@ -304,9 +304,17 @@ class GameStore:
             with self._connect() as conn:
                 for entry in merged:
                     existing = conn.execute(
-                        "SELECT is_read FROM changelogs WHERE entry_id = ?",
+                        "SELECT entry_id, is_read FROM changelogs WHERE entry_id = ?",
                         (entry["entry_id"],),
                     ).fetchone()
+                    if existing is None:
+                        # same patch note seen again under another source: keep the stored row
+                        existing = conn.execute(
+                            "SELECT entry_id, is_read FROM changelogs WHERE appid = ? AND fingerprint = ?"
+                            " ORDER BY is_read DESC LIMIT 1",
+                            (appid, entry["fingerprint"]),
+                        ).fetchone()
+                    entry_id = existing["entry_id"] if existing else entry["entry_id"]
                     is_read = int(existing["is_read"]) if existing else 0
                     conn.execute(
                         """
@@ -328,7 +336,7 @@ class GameStore:
                             fetched_at = excluded.fetched_at
                         """,
                         (
-                            entry["entry_id"],
+                            entry_id,
                             entry.get("fingerprint") or entry["entry_id"],
                             appid,
                             entry.get("title") or "",

@@ -56,24 +56,54 @@ def _looks_like_clone(path: Path) -> bool:
     return False
 
 
-def read_user_settings() -> dict[str, Any]:
-    path = user_settings_path()
+class SettingsUnreadable(Exception):
+    """user-settings.json exists but could not be parsed. Writing would erase it."""
+
+
+def _parse_settings(path: Path) -> dict[str, Any]:
     if not path.is_file():
         return {}
     try:
         data = json.loads(path.read_text(encoding="utf-8-sig"))
-    except (OSError, json.JSONDecodeError):
+    except (OSError, UnicodeError, json.JSONDecodeError) as exc:
+        raise SettingsUnreadable(str(exc)) from exc
+    if not isinstance(data, dict):
+        raise SettingsUnreadable("user-settings.json is not an object")
+    return data
+
+
+def read_user_settings() -> dict[str, Any]:
+    try:
+        return _parse_settings(user_settings_path())
+    except SettingsUnreadable:
         return {}
-    return data if isinstance(data, dict) else {}
 
 
 def write_user_settings_merge(patch: dict[str, Any]) -> dict[str, Any]:
-    current = read_user_settings()
-    current.update(patch or {})
+    """Merge `patch` into the shared settings file.
+
+    The file is shared by every Mr-Aurevo-X app. A file that cannot be parsed is left
+    untouched (SettingsUnreadable) rather than replaced by `patch` alone, and the new
+    content goes through a temp file + os.replace so a crash never leaves half a file.
+    """
     path = user_settings_path()
+    current = _parse_settings(path)
+    current.update(patch or {})
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(current, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    tmp = path.with_name(f"{path.name}.{os.getpid()}.tmp")
+    try:
+        tmp.write_text(json.dumps(current, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        os.replace(tmp, path)
+    finally:
+        try:
+            tmp.unlink()
+        except OSError:
+            pass
     return current
+
+
+def _settings_error(exc: Exception) -> dict[str, Any]:
+    return {"ok": False, "error": f"user-settings.json non modifié ({exc})", "path": str(user_settings_path())}
 
 
 def is_github_update_check_enabled() -> bool:
@@ -84,7 +114,10 @@ def is_github_update_check_enabled() -> bool:
 
 
 def set_github_update_check(enabled: bool) -> dict[str, Any]:
-    write_user_settings_merge({"checkGithubUpdates": bool(enabled)})
+    try:
+        write_user_settings_merge({"checkGithubUpdates": bool(enabled)})
+    except (SettingsUnreadable, OSError) as exc:
+        return _settings_error(exc)
     return {
         "ok": True,
         "checkGithubUpdates": bool(enabled),
@@ -96,7 +129,10 @@ def set_suite_language(language: str) -> dict[str, Any]:
     lang = str(language or "").strip().lower()
     if lang not in ("fr", "en"):
         return {"ok": False, "error": "language must be fr or en"}
-    write_user_settings_merge({"language": lang})
+    try:
+        write_user_settings_merge({"language": lang})
+    except (SettingsUnreadable, OSError) as exc:
+        return _settings_error(exc)
     return {
         "ok": True,
         "language": lang,
