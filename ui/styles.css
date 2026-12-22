@@ -1023,6 +1023,12 @@ body.frameless:not(.pcd-embed) .tab-panel {
   display: none !important;
 }
 
+/* By id: the kit's standalone.css puts every other child of <body> back in the page flow. */
+#loadingOverlay {
+  position: fixed;
+  z-index: 50;
+}
+
 .loading-overlay {
   position: fixed;
   inset: 0;
