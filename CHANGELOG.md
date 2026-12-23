@@ -2,6 +2,13 @@
 
 All notable changes to GameChangelog. Downloads: https://github.com/Mr-Aurevo-X/GameChangelog/releases
 
+## 1.1.5
+
+- New app icon.
+- Close button translated.
+
+Windows builds are not code-signed; SmartScreen may warn. Each asset is listed with its SHA-256 in `SHA256SUMS.txt`.
+
 ## 1.1.4
 
 - **The loading screen now covers the app** instead of pushing the page down.
