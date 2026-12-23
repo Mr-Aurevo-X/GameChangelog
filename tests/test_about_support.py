@@ -62,6 +62,12 @@ class SharedSettingsTests(unittest.TestCase):
             self.assertFalse(about_support.set_github_update_check(False)["ok"])
             self.assertEqual(self.path.read_bytes(), broken)
 
+    def test_empty_file_is_filled_again(self) -> None:
+        for empty in (b"", b"\xef\xbb\xbf\r\n"):
+            self.path.write_bytes(empty)
+            self.assertTrue(about_support.set_suite_language("en")["ok"])
+            self.assertEqual(json.loads(self.path.read_text(encoding="utf-8")), {"language": "en"})
+
     def test_merge_keeps_unknown_keys_and_leaves_no_temp_file(self) -> None:
         self.path.write_text('{"accent": "#e03545"}', encoding="utf-8")
         self.assertTrue(about_support.set_suite_language("en")["ok"])
