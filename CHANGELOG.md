@@ -2,6 +2,17 @@
 
 All notable changes to GameChangelog. Downloads: https://github.com/Mr-Aurevo-X/GameChangelog/releases
 
+## 1.1.4
+
+- **The loading screen now covers the app** instead of pushing the page down.
+- A patch note already read no longer comes back as new when Steam publishes it again through another source.
+  Duplicates that are already in the list stay there.
+- A settings file that cannot be read is no longer replaced when you change the language or an option, which erased
+  the settings shared with the other Mr-Aurevo-X apps. The "check for updates" box in About says when a choice cannot
+  be saved.
+
+Windows builds are not code-signed; SmartScreen may warn. Each asset is listed with its SHA-256 in `SHA256SUMS.txt`.
+
 ## 1.1.3
 
 Security patch release.
