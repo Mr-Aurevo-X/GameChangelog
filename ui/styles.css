@@ -70,6 +70,11 @@ body.frameless:not(.pcd-embed) .app {
   align-items: center;
 }
 
+.brand-mark {
+  flex-shrink: 0;
+  display: block;
+}
+
 .brand-icon {
   width: 46px;
   height: 46px;
