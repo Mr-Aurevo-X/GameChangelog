@@ -1,7 +1,7 @@
 Mentions légales — GameChangelog
 Produit : GameChangelog
-Éditeur : Mr-Aurevo-X
-Copyright (C) 2026 Mr-Aurevo-X
+Éditeur : Mr-Aurevo
+Copyright (C) 2026 Mr-Aurevo
 
 GameChangelog est un logiciel libre sous licence publique générale GNU, version 3 ou toute version
 ultérieure (GPL-3.0-or-later). Vous pouvez l’utiliser, l’étudier, le modifier et le partager selon
@@ -23,4 +23,4 @@ Soutien facultatif : Discord (ouvert dans votre navigateur) · dons crypto (adre
 localement). Les dons sont volontaires, ne sont pas un prix de licence et n’achètent ni support,
 ni mise à jour, ni aucun droit.
 
-Les noms « Mr-Aurevo-X » et « GameChangelog » et les icônes de l’application : voir TRADEMARK.md.
+Les noms « Mr-Aurevo » et « GameChangelog » et les icônes de l’application : voir TRADEMARK.md.

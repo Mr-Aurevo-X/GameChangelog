@@ -1,7 +1,7 @@
 Privacy — GameChangelog
-Publisher: Mr-Aurevo-X · Product: GameChangelog
+Publisher: Mr-Aurevo · Product: GameChangelog
 
-No account, no analytics, no telemetry, no Mr-Aurevo-X server. Mr-Aurevo-X receives nothing from
+No account, no analytics, no telemetry, no Mr-Aurevo server. Mr-Aurevo receives nothing from
 the app. What it keeps stays on your PC.
 
 Network (each request sends your IP address and a User-Agent to that service):
@@ -26,11 +26,11 @@ Stored on your PC:
   your bug notes, the path of your Steam folder.
 - %LOCALAPPDATA%\ChangeLog-Central\steam_names.json, steam_applist.json: game name cache.
 - %LOCALAPPDATA%\Mr-Aurevo-X\user-settings.json: language and update-check choice (shared by
-  Mr-Aurevo-X apps).
+  Mr-Aurevo apps).
 - GameChangelog.exe.WebView2 next to the app: temporary data, deleted when the app closes.
 
 Delete everything: uninstall the app, delete %LOCALAPPDATA%\ChangeLog-Central, then
-user-settings.json if you no longer use other Mr-Aurevo-X apps.
+user-settings.json if you no longer use other Mr-Aurevo apps.
 
 Donations only copy an address to your clipboard. The Discord button opens your browser.
 

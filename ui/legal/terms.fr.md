@@ -1,5 +1,5 @@
 Conditions d’utilisation — GameChangelog
-Éditeur : Mr-Aurevo-X · Produit : GameChangelog
+Éditeur : Mr-Aurevo · Produit : GameChangelog
 
 Ces conditions décrivent la façon dont GameChangelog est fourni. Elles ne restreignent pas les
 droits que la licence vous donne.
@@ -15,7 +15,7 @@ Noms et icônes : TRADEMARK.md.
 
 2. Aucune garantie
 GameChangelog est fourni en l’état, sans aucune garantie, dans la mesure permise par la loi
-(articles 15 et 16 de la GPL). Mr-Aurevo-X n’est pas responsable des versions modifiées
+(articles 15 et 16 de la GPL). Mr-Aurevo n’est pas responsable des versions modifiées
 distribuées par d’autres.
 
 3. Contenus Steam

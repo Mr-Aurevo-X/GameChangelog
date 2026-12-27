@@ -14,11 +14,11 @@ VERSION_INFO = VSVersionInfo(
     ffi=FixedFileInfo(filevers=_nums, prodvers=_nums),
     kids=[
         StringFileInfo([StringTable('040904B0', [
-            StringStruct('CompanyName', 'Mr-Aurevo-X'),
+            StringStruct('CompanyName', 'Mr-Aurevo'),
             StringStruct('FileDescription', 'GameChangelog'),
             StringStruct('FileVersion', VERSION),
             StringStruct('InternalName', 'GameChangelog'),
-            StringStruct('LegalCopyright', 'Copyright (C) 2026 Mr-Aurevo-X. GPL-3.0-or-later.'),
+            StringStruct('LegalCopyright', 'Copyright (C) 2026 Mr-Aurevo. GPL-3.0-or-later.'),
             StringStruct('OriginalFilename', 'GameChangelog.exe'),
             StringStruct('ProductName', 'GameChangelog'),
             StringStruct('ProductVersion', VERSION),

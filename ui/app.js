@@ -35,6 +35,14 @@ const REPO_URL = "https://github.com/Mr-Aurevo-X/GameChangelog";
 
 let lang = "fr";
 let appVersion = "";
+const TOOL_NAME = document.body.getAttribute("data-tool-title");
+
+/** Barre de titre : nom de l'app puis sa version (nom seul si elle manque). */
+function showVersion() {
+  const version = String(appVersion || "").replace(/^v/i, "");
+  document.body.setAttribute("data-tool-title", version ? `${TOOL_NAME} ${version}` : TOOL_NAME);
+  window.PcToolChrome?.refresh();
+}
 let lastReleaseInfo = null;
 const legalCache = {};
 
@@ -219,6 +227,7 @@ async function loadSettings() {
     if (res.language === "en" || res.language === "fr") lang = res.language;
     if (res.version) appVersion = String(res.version);
   }
+  showVersion();
   applyI18n();
 }
 

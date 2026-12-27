@@ -1,5 +1,5 @@
 Terms of use — GameChangelog
-Publisher: Mr-Aurevo-X · Product: GameChangelog
+Publisher: Mr-Aurevo · Product: GameChangelog
 
 These terms describe how GameChangelog is provided. They do not restrict the rights the license
 gives you.
@@ -15,7 +15,7 @@ Names and icons: TRADEMARK.md.
 
 2. No warranty
 GameChangelog is provided as is, without warranty of any kind, to the extent permitted by
-applicable law (sections 15 and 16 of the GPL). Mr-Aurevo-X is not responsible for modified
+applicable law (sections 15 and 16 of the GPL). Mr-Aurevo is not responsible for modified
 versions distributed by others.
 
 3. Steam content
