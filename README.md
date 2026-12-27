@@ -2,6 +2,8 @@
 
 Follow the Steam patch notes of your games on Windows: one update feed, favourites, hidden games, bug notes and a server status check, all kept on your PC.
 
+> **Unofficial app.** GameChangelog is not affiliated with, endorsed or sponsored by Valve, Steam, SteamDB or any game publisher.
+
 [![Latest release](https://img.shields.io/github/v/release/Mr-Aurevo-X/GameChangelog?style=flat-square&label=&color=e53935)](https://github.com/Mr-Aurevo-X/GameChangelog/releases/latest)
 [![License: GPL-3.0-or-later](https://img.shields.io/badge/license-GPL--3.0--or--later-blue?style=flat-square)](LICENSE)
 ![Platform: Windows 10/11](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-informational?style=flat-square)

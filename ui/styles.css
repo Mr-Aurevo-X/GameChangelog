@@ -633,7 +633,7 @@ body.frameless:not(.pcd-embed) .tab-panel.active {
 
 .split {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 18px;
   min-height: 0;
   height: 100%;
@@ -855,7 +855,7 @@ body.frameless:not(.pcd-embed) .tab-panel {
   .split,
   .bugs-layout,
   .status-layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -965,6 +965,7 @@ body.frameless:not(.pcd-embed) .tab-panel {
 
 #detailTitle {
   margin: 0;
+  overflow-wrap: anywhere;
   font-size: 1.15rem;
 }
 
@@ -983,6 +984,8 @@ body.frameless:not(.pcd-embed) .tab-panel {
 }
 
 .detail-content {
+  /* Steam notes can hold links of 200+ characters without a space. */
+  overflow-wrap: anywhere;
   line-height: 1.6;
   font-size: 0.95rem;
   color: var(--text);
@@ -1132,6 +1135,12 @@ body.frameless:not(.pcd-embed) .tab-panel {
   color: var(--muted);
   font-size: 1.1rem;
   cursor: pointer;
+}
+
+.affiliation-note {
+  margin: 10px 0 0;
+  font-size: 0.75rem;
+  line-height: 1.35;
 }
 
 .detail-attribution {
