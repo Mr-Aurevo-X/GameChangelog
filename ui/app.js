@@ -178,7 +178,8 @@ async function setLang(next) {
 
 function waitForApi() {
   return new Promise((resolve) => {
-    if (api()) {
+    // The api object exists before its methods: without this check the start could fail.
+    if (typeof api()?.get_suite_settings === "function") {
       resolve(api());
       return;
     }

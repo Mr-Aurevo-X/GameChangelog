@@ -7,12 +7,14 @@ from __future__ import annotations
 import inspect
 import re
 import sys
+import textwrap
 from pathlib import Path
 from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "host"))
 
+import webview.util as webview_util  # noqa: E402
 import window_chrome  # noqa: E402
 
 with mock.patch.dict(sys.modules):
@@ -51,3 +53,13 @@ def test_every_method_the_ui_calls_is_listed() -> None:
     )
     used = {n for n in api_methods if re.search(r"\b%s\b" % re.escape(n), ui)}
     assert used - set(PAGE_API) == set()
+
+
+def test_pywebview_gives_the_page_every_listed_method():
+    """pywebview 5.4 listed no method of PageApi: the page opened, but nothing in it worked."""
+    src = inspect.getsource(webview_util.inject_pywebview)
+    body = src[src.index("    def get_functions") : src.index("    def generate_func")]
+    ns: dict = {"inspect": inspect, "logger": webview_util.logger, "exposed_objects": []}
+    exec("def get_args(func):\n    return list(inspect.getfullargspec(func).args)\n" + textwrap.dedent(body), ns)  # noqa: S102
+    names = window_chrome.WINDOW_API + host.PAGE_API
+    assert set(ns["get_functions"](window_chrome.PageApi(host.Api(), names))) == set(names)

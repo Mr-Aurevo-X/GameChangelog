@@ -9,7 +9,7 @@ are the ones `Build.cmd` installs from `requirements.txt` into `.venv`.
 
 | Package | Version | License | Source |
 |---|---|---|---|
-| pywebview | 5.4 | BSD-3-Clause | https://github.com/r0x0r/pywebview |
+| pywebview | 6.2.1 | BSD-3-Clause | https://github.com/r0x0r/pywebview |
 | pythonnet | 3.2.1 | MIT | https://github.com/pythonnet/pythonnet |
 | clr_loader | 0.3.1 | MIT | https://github.com/pythonnet/clr-loader |
 | bottle | 0.13.5 | MIT | https://github.com/bottlepy/bottle |
