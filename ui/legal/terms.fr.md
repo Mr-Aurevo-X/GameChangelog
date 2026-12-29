@@ -8,7 +8,7 @@ droits que la licence vous donne.
 GameChangelog est un logiciel libre sous licence publique générale GNU, version 3 ou (à votre
 choix) toute version ultérieure (GPL-3.0-or-later, fichier LICENSE). Vous pouvez l’utiliser pour
 tout usage, l’étudier, le modifier et le partager, modifié ou non, aux conditions de cette licence.
-Code source : https://github.com/Mr-Aurevo-X/GameChangelog
+Code source : https://github.com/MrAurevo/GameChangelog
 Versions officielles : les Releases GitHub de ce dépôt. Les versions publiées avant la 1.1.0
 restent sous leur licence d’origine (PolyForm Noncommercial 1.0.0).
 Noms et icônes : TRADEMARK.md.

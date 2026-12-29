@@ -2,7 +2,7 @@
 
 GameChangelog ships through the GitHub Releases of this repository:
 
-**https://github.com/Mr-Aurevo-X/GameChangelog/releases**
+**https://github.com/MrAurevo/GameChangelog/releases**
 
 Each release carries:
 

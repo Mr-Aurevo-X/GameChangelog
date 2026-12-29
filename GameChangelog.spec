@@ -22,7 +22,7 @@ VERSION_INFO = VSVersionInfo(
             StringStruct('OriginalFilename', 'GameChangelog.exe'),
             StringStruct('ProductName', 'GameChangelog'),
             StringStruct('ProductVersion', VERSION),
-            StringStruct('Comments', 'https://github.com/Mr-Aurevo-X/GameChangelog'),
+            StringStruct('Comments', 'https://github.com/MrAurevo/GameChangelog'),
         ])]),
         VarFileInfo([VarStruct('Translation', [0x0409, 1200])]),
     ],

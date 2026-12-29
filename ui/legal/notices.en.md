@@ -1,7 +1,7 @@
 Licenses / notices — GameChangelog
 
 GameChangelog: GPL-3.0-or-later (file LICENSE, full text of the GNU GPL v3).
-Source code: https://github.com/Mr-Aurevo-X/GameChangelog
+Source code: https://github.com/MrAurevo/GameChangelog
 Names and icons: TRADEMARK.md.
 
 Provided as is, without any warranty, to the extent permitted by law (sections 15 and 16 of the

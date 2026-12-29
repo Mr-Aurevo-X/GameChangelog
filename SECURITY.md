@@ -8,7 +8,7 @@ telemetry. Your watchlist, changelog cache and bug notes stay in
 `%LOCALAPPDATA%\ChangeLog-Central\`. The network calls the app makes are listed in
 [PRIVACY.md](PRIVACY.md).
 
-Official builds: only the Releases of <https://github.com/Mr-Aurevo-X/GameChangelog>
+Official builds: only the Releases of <https://github.com/MrAurevo/GameChangelog>
 (`GameChangelog-Setup-<version>.exe`). Modified copies distributed by others are not covered.
 
 **In scope:** problems in this repository's code or official builds, for example: script
@@ -23,7 +23,7 @@ unsigned builds, outages of Steam, GitHub or the status sites, and actions you s
 ## Reporting
 
 Please report security problems **privately** with a GitHub Security Advisory:
-<https://github.com/Mr-Aurevo-X/GameChangelog/security/advisories/new>
+<https://github.com/MrAurevo/GameChangelog/security/advisories/new>
 
 Do not open a public issue with exploit details. You can expect a first answer within a few
 weeks; this is a one-person project.

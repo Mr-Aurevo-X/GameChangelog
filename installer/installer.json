@@ -7,7 +7,7 @@
   "source": "dist/GameChangelog.exe",
   "icon": "ui/brand-icon.ico",
   "privileges": "lowest",
-  "url": "https://github.com/Mr-Aurevo-X/GameChangelog",
+  "url": "https://github.com/MrAurevo/GameChangelog",
   "licenseFile": "LICENSE",
   "extraFiles": ["LICENSE", "NOTICE", "THIRD_PARTY_NOTICES.md", "TRADEMARK.md"],
   "desktopIconChecked": false,

@@ -37,4 +37,4 @@ user-settings.json si vous n’utilisez plus d’autres apps Mr-Aurevo.
 Les dons copient seulement une adresse dans le presse-papiers. Le bouton Discord ouvre votre
 navigateur.
 
-Contact : https://github.com/Mr-Aurevo-X/GameChangelog/issues
+Contact : https://github.com/MrAurevo/GameChangelog/issues

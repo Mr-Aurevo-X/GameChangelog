@@ -191,7 +191,7 @@ class Api(WindowChromeMixin):
             }
         return check_latest(
             app_dir(),
-            source_repo="Mr-Aurevo-X/GameChangelog",
+            source_repo="MrAurevo/GameChangelog",
             zip_name=None,  # releases ship GameChangelog-Setup-<version>.exe; the check only compares tags
         )
 

@@ -19,7 +19,7 @@ handles it under its own privacy policy.
 | `api.steampowered.com` (Valve) | Loading news for your games, resolving game names (game list download, cached 7 days), the status check | Steam AppIDs |
 | `steamcommunity.com`, `login.steampowered.com` (Valve) | Status tab: "Steam services" check | Nothing beyond a plain page request (first bytes read only) |
 | Steam image servers (`*.steamstatic.com`, and image hosts used inside a publisher's update post) | Showing game icons and the images of an update post | The image address |
-| `api.github.com` (GitHub, Microsoft) | At start-up, if "Check for new versions on GitHub" is on (About; on by default) | A request for the latest release of `Mr-Aurevo-X/GameChangelog`. Nothing is downloaded |
+| `api.github.com` (GitHub, Microsoft) | At start-up, if "Check for new versions on GitHub" is on (About; on by default) | A request for the latest release of `MrAurevo/GameChangelog`. Nothing is downloaded |
 
 No Steam account, password, SteamID or API key is ever sent. The app reads public Steam data
 without signing in.
@@ -59,4 +59,4 @@ opens Discord in your browser.
 
 ## Contact
 
-<https://github.com/Mr-Aurevo-X/GameChangelog/issues> · security: see `SECURITY.md`.
+<https://github.com/MrAurevo/GameChangelog/issues> · security: see `SECURITY.md`.

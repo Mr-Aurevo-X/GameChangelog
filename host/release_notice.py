@@ -20,7 +20,7 @@ _ALLOWED_RELEASE_HOSTS = frozenset({"github.com", "www.github.com"})
 # The repositories are moving from Mr-Aurevo-X to MrAurevo. GitHub redirects the old address, and
 # html_url then names the new owner. Exact names only, compared in lower case.
 _ALLOWED_RELEASE_ORGS = frozenset({"mr-aurevo-x", "mraurevo"})
-_ALLOWED_REPOS = frozenset({"Mr-Aurevo-X/GameChangelog"})
+_ALLOWED_REPOS = frozenset({"MrAurevo/GameChangelog"})
 
 
 def normalize_version(raw: str | None) -> str:

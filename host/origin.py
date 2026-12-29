@@ -9,7 +9,7 @@ import json
 import sys
 from pathlib import Path
 
-BUILD_ORIGIN = "Mr-Aurevo-X/GameChangelog"
+BUILD_ORIGIN = "MrAurevo/GameChangelog"
 SOURCE_URL = f"https://github.com/{BUILD_ORIGIN}"
 
 

@@ -34,4 +34,4 @@ user-settings.json if you no longer use other Mr-Aurevo apps.
 
 Donations only copy an address to your clipboard. The Discord button opens your browser.
 
-Contact: https://github.com/Mr-Aurevo-X/GameChangelog/issues
+Contact: https://github.com/MrAurevo/GameChangelog/issues

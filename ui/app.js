@@ -31,7 +31,7 @@ const LEGAL_FILES = {
   mentions: { fr: "legal/mentions.fr.md", en: "legal/mentions.en.md" },
   notices: { fr: "legal/notices.fr.md", en: "legal/notices.en.md" },
 };
-const REPO_URL = "https://github.com/Mr-Aurevo-X/GameChangelog";
+const REPO_URL = "https://github.com/MrAurevo/GameChangelog";
 
 let lang = "fr";
 let appVersion = "";

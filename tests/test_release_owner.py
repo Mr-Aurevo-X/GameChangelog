@@ -19,7 +19,7 @@ sys.path.insert(0, str(ROOT / "host"))
 import release_notice  # noqa: E402
 
 PAGE = "https://github.com/MrAurevo/GameChangelog/releases/tag/v99.0.0"
-ASKED = "https://api.github.com/repos/Mr-Aurevo-X/GameChangelog/releases/latest"
+ASKED = "https://api.github.com/repos/MrAurevo/GameChangelog/releases/latest"
 MOVED = "https://api.github.com/repositories/123456/releases/latest"
 
 
@@ -72,7 +72,7 @@ class ReleaseOwnerTests(unittest.TestCase):
         github = MovedRepository()
         opener = urllib.request.build_opener(github)
         with mock.patch.object(urllib.request, "urlopen", opener.open):
-            release = release_notice._api_latest_release("Mr-Aurevo-X/GameChangelog")
+            release = release_notice._api_latest_release("MrAurevo/GameChangelog")
         self.assertEqual(github.asked, [ASKED, MOVED])
         self.assertEqual(release["tag_name"], "v99.0.0")
         self.assertTrue(self.opened(release["html_url"]))
