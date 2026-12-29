@@ -1,6 +1,15 @@
 # Changelog
 
-All notable changes to GameChangelog. Downloads: https://github.com/Mr-Aurevo-X/GameChangelog/releases
+All notable changes to GameChangelog. Downloads: https://github.com/MrAurevo/GameChangelog/releases
+
+## 1.1.7
+
+- **The app works again.** In versions 1.1.2 to 1.1.6 the window opened, but the followed games, the patch notes and the
+  settings never loaded, and no update notice could appear. If you have one of these versions, install this one by hand;
+  your followed games are kept.
+- About shows the project's new address: github.com/MrAurevo/GameChangelog.
+
+Windows builds are not code-signed; SmartScreen may warn. Each asset is listed with its SHA-256 in `SHA256SUMS.txt`.
 
 ## 1.1.6
 
